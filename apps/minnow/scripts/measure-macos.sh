@@ -59,5 +59,16 @@ row "app" "processes" "idle memory (footprint)"
 memory "Minnow" "$minnow"
 memory "Podman Desktop" "$work/Podman Desktop.app"
 
+# the window must really have been drawn: look for the fish's orange in the picture of the screen
+sips -s format bmp "$out/Minnow.png" --out "$work/screen.bmp" > /dev/null
+row "Minnow window drawn" "orange pixels" "$(python3 - "$work/screen.bmp" <<'PY'
+import struct, sys
+b = open(sys.argv[1], "rb").read()
+start, bits = struct.unpack_from("<I", b, 10)[0], struct.unpack_from("<H", b, 28)[0] // 8
+px = b[start:]
+print(sum(1 for i in range(0, len(px) - 2, bits) if px[i + 2] > 215 and 55 < px[i + 1] < 125 and px[i] < 70))
+PY
+)"
+
 hdiutil detach -quiet "$work/docker" || true
 hdiutil detach -quiet "$work/podman" || true

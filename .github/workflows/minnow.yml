@@ -36,8 +36,12 @@ jobs:
         run: ./apps/minnow/scripts/measure-macos.sh measured
         env:
           GH_TOKEN: ${{ github.token }}
-      - run: cat measured/machine.txt measured/numbers.txt >> "$GITHUB_STEP_SUMMARY"
+      - name: Show the numbers
         if: always()
+        run: |
+          cat measured/machine.txt measured/numbers.txt | tee -a "$GITHUB_STEP_SUMMARY"
+          text="$(cat measured/machine.txt measured/numbers.txt)"
+          echo "::notice title=Measured on this Mac::${text//$'\n'/%0A}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
