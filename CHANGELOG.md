@@ -35,6 +35,7 @@ The gallery showcases 683 components in 21 categories (701 including plain build
   thread-safe UI bridge and the `AgentThread` view, with adapters for AG-UI 1.x, the Vercel AI SDK
   v7 UI message stream, the Agent Client Protocol (wire and typed), async-openai 0.43 and rig
   0.44 to 0.46, plus an SSE client and recorded fixtures for offline replay.
+- **Minnow** (`apps/minnow`): a small native window for Docker, as an example of a complete app.
 - **Motion** (`glowkit-motion`): a Framer-Motion-style engine with animated values, keyframes,
   timelines, variants and stagger, presence, layout (FLIP) animations, drag with inertia,
   gestures, scroll-linked and path motion, and shape morphing.

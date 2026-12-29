@@ -2,7 +2,7 @@
 
 # glowkit
 
-**Animated, polished UI components for native Rust apps, built on egui.**
+**Native Rust apps that don't look like debug tools. 683 animated components for egui.**
 
 [![crates.io](https://img.shields.io/crates/v/glowkit.svg)](https://crates.io/crates/glowkit)
 [![docs.rs](https://img.shields.io/docsrs/glowkit)](https://docs.rs/glowkit)
@@ -16,18 +16,35 @@
 
 </div>
 
-glowkit gives Rust desktop apps, AI agent tools, dashboards and games the kind of polish web apps
-get from React component libraries: 683 animated components for Windows, macOS, Linux and the web.
+Web developers get shadcn/ui, Magic UI and React Bits. glowkit is that for Rust: buttons, charts,
+dialogs, chat and agent views, game menus and whole app templates, running natively on Windows,
+macOS and Linux, and in the browser.
+
+```bash
+cargo add glowkit eframe
+```
+
+## An app made with it
+
+<a href="apps/minnow"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ahmedzulfi/glowkit/main/assets/readme/minnow-night.webp">
+  <img src="https://raw.githubusercontent.com/ahmedzulfi/glowkit/main/assets/readme/minnow-day.webp" alt="Minnow, a window for Docker: containers with live CPU charts on the left, one container's memory, CPU and logs on the right" width="100%">
+</picture></a>
+
+[**Minnow**](apps/minnow) is a window for the Docker you already run: containers, live CPU and
+memory, logs, start and stop. It is 3.9 MB on a Mac where Docker Desktop is 2.28 GB, though Docker
+Desktop also brings the engine and does far more ([how it was measured](apps/minnow#size)). It is
+about 1,700 lines of Rust and one theme, all in [`apps/minnow`](apps/minnow).
 
 ## Why glowkit
 
-* **Native, not a webview.** Pure Rust on [egui](https://github.com/emilk/egui) 0.37. One codebase
+* **No webview.** Pure Rust on [egui](https://github.com/emilk/egui) 0.37. One codebase
   runs as a native app on Windows, macOS and Linux, and in the browser through WebAssembly.
 * **Big and themeable.** 683 components across 21 categories, from buttons to full app templates.
   Semantic design tokens restyle every glowkit component and egui's own widgets in one call.
 * **Real agent UIs.** Streaming Markdown, reasoning, tool calls and approvals, driven by real
   protocols: AG-UI, the Vercel AI SDK stream, the Agent Client Protocol, async-openai and rig.
-* **Motion that stays cheap.** Springs, timelines, layout animations, a software 3D renderer and
+* **Motion that costs little.** Springs, timelines, layout animations, a software 3D renderer and
   refracting glass, measured per component in [benchmarks](https://glowkit-website-ten.vercel.app/benchmarks.html).
   One-shot animations stop repainting when they finish, so idle apps stay idle.
 

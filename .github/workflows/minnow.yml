@@ -5,7 +5,7 @@ name: Minnow
 
 on:
   push:
-    paths: ["apps/minnow/**", ".github/workflows/minnow.yml"]
+    paths: ["apps/minnow/**", "!apps/minnow/*.md", ".github/workflows/minnow.yml"]
   workflow_dispatch:
     inputs:
       release:
