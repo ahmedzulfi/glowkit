@@ -1,0 +1,15 @@
+[package]
+name = "minnow"
+description = "A small native window for Docker, built with glowkit."
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+glowkit = { workspace = true, features = ["components"] }
+egui.workspace = true
+eframe = { workspace = true, features = ["glow", "accesskit", "clipboard", "links", "wayland", "x11"] }
+serde_json.workspace = true

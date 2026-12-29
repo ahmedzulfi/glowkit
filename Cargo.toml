@@ -29,6 +29,7 @@ members = [
     "crates/glowkit-mcp",
     "crates/glowkit-cli",
     "apps/bench",
+    "apps/minnow",
 ]
 
 [workspace.package]
@@ -93,3 +94,8 @@ lto = "fat"
 codegen-units = 1
 panic = "abort"
 strip = "debuginfo"
+
+# The smallest native binary, for the Minnow downloads: `cargo build --profile small -p minnow`.
+[profile.small]
+inherits = "web"
+strip = true

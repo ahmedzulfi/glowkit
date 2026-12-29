@@ -1,0 +1,103 @@
+# Builds Minnow (apps/minnow) for macOS, Windows and Linux and measures it against Docker Desktop
+# and Podman Desktop on the same Mac. Run it by hand with "release" ticked to also put the
+# downloads on a GitHub release.
+name: Minnow
+
+on:
+  push:
+    paths: ["apps/minnow/**", ".github/workflows/minnow.yml"]
+  workflow_dispatch:
+    inputs:
+      release:
+        description: Create the GitHub release with the downloads
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+
+jobs:
+  macos:
+    name: macOS, with measurements
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo test --locked --profile small -p minnow
+      - run: ./apps/minnow/scripts/bundle-macos.sh
+      - run: ditto -c -k --keepParent target/small/Minnow.app minnow-macos-arm64.zip
+      - name: Measure
+        run: ./apps/minnow/scripts/measure-macos.sh measured
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: cat measured/machine.txt measured/numbers.txt >> "$GITHUB_STEP_SUMMARY"
+        if: always()
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: measured-macos
+          path: measured
+      - uses: actions/upload-artifact@v4
+        with:
+          name: minnow-macos-arm64
+          path: minnow-macos-arm64.zip
+
+  others:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # the oldest runner image, so the binary runs on older glibc too
+          - { os: ubuntu-22.04, name: Linux, file: minnow-linux-x64.tar.gz }
+          - { os: windows-latest, name: Windows, file: minnow-windows-x64.zip }
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo test --locked --profile small -p minnow
+      - run: cargo build --locked --profile small -p minnow
+      - name: Pack
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then
+            7z a ${{ matrix.file }} ./target/small/minnow.exe
+          else
+            tar czf ${{ matrix.file }} -C target/small minnow
+          fi
+          ls -l target/small/minnow* ${{ matrix.file }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: minnow-${{ matrix.name }}
+          path: ${{ matrix.file }}
+
+  release:
+    if: github.event_name == 'workflow_dispatch' && inputs.release
+    needs: [macos, others]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: minnow-*
+          merge-multiple: true
+          path: dist
+      - run: |
+          version="$(sed -n 's/^version = "\(.*\)"/\1/p' apps/minnow/Cargo.toml | head -1)"
+          (cd dist && sha256sum minnow-* > SHA256SUMS)
+          gh release create "minnow-v$version" dist/* --target "$GITHUB_SHA" \
+            --title "Minnow $version" --notes-file apps/minnow/RELEASE.md
+        env:
+          GH_TOKEN: ${{ github.token }}
