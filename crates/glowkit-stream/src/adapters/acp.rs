@@ -13,6 +13,7 @@
 
 use crate::event::{AgentEvent, ApprovalOption, PlanEntry, PlanStatus, StopReason, Usage};
 use serde_json::{json, Value};
+use std::collections::HashMap;
 
 /// Converts ACP traffic into [`AgentEvent`]s.
 #[derive(Clone, Debug, Default)]
@@ -21,6 +22,9 @@ pub struct AcpAdapter {
     open_text: Option<String>,
     open_thought: Option<String>,
     running: bool,
+    /// Diffs of tool calls that have not finished. Agents often send the diff first and only a
+    /// short "file updated" text with the final status.
+    diffs: HashMap<String, String>,
 }
 
 impl AcpAdapter {
@@ -141,6 +145,7 @@ impl AcpAdapter {
             status: str_field(u, "status").as_deref().map(str::to_owned),
             raw_input: u.get("rawInput").filter(|v| !v.is_null()).cloned(),
             output,
+            diff: diff_text(u.get("content")),
         };
         self.tool(&id, create, fields, out);
     }
@@ -154,6 +159,7 @@ impl AcpAdapter {
             }
             self.running = true;
             self.segment += 1;
+            self.diffs.clear();
             out.push(AgentEvent::RunStart { run_id: None });
         }
     }
@@ -210,11 +216,14 @@ impl AcpAdapter {
         if let Some(input) = f.raw_input {
             out.push(AgentEvent::ToolInputReady { id: id.to_owned(), name: None, input });
         }
+        if let Some(d) = f.diff {
+            self.diffs.insert(id.to_owned(), d);
+        }
         match f.status.as_deref() {
             Some("in_progress") => out.push(AgentEvent::ToolRunning { id: id.to_owned() }),
             Some("completed") => out.push(AgentEvent::ToolResult {
                 id: id.to_owned(),
-                output: f.output.unwrap_or(Value::Null),
+                output: with_diff(f.output, self.diffs.remove(id)).unwrap_or(Value::Null),
                 is_error: false,
             }),
             Some("failed") => out.push(AgentEvent::ToolResult {
@@ -242,16 +251,19 @@ impl AcpAdapter {
         rpc_id: String,
         tool_call_id: String,
         title: Option<String>,
-        options: Vec<ApprovalOption>,
+        mut options: Vec<(bool, ApprovalOption)>,
         out: &mut Vec<AgentEvent>,
     ) {
         self.begin(out, false);
+        // Views approve with the first approving option, so a one-time choice has to come before
+        // a remembered one whatever order the agent listed them in.
+        options.sort_by_key(|(remembered, _)| *remembered);
         out.push(AgentEvent::ApprovalRequest {
             id: rpc_id,
             tool_call_id: Some(tool_call_id).filter(|t| !t.is_empty()),
             title: title.map(|t| format!("Allow: {t}?")),
             description: None,
-            options,
+            options: options.into_iter().map(|(_, o)| o).collect(),
         });
     }
 
@@ -267,14 +279,23 @@ struct ToolFields<'a> {
     status: Option<String>,
     raw_input: Option<Value>,
     output: Option<Value>,
+    diff: Option<String>,
 }
 
-fn option(id: Option<String>, name: Option<String>, kind: Option<String>) -> ApprovalOption {
+/// A permission option, and whether the choice is remembered (`allow_always`, `reject_always`).
+fn option(id: Option<String>, name: Option<String>, kind: Option<String>) -> (bool, ApprovalOption) {
     let id = id.unwrap_or_default();
-    ApprovalOption {
-        label: name.unwrap_or_else(|| id.clone()),
-        approves: kind.as_deref().is_some_and(|k| k.starts_with("allow")),
-        id,
+    let kind = kind.unwrap_or_default();
+    let option = ApprovalOption { label: name.unwrap_or_else(|| id.clone()), approves: kind.starts_with("allow"), id };
+    (kind.ends_with("_always"), option)
+}
+
+/// The output to show for a finished call whose edit was `diff`.
+fn with_diff(output: Option<Value>, diff: Option<String>) -> Option<Value> {
+    match (output, diff) {
+        (None | Some(Value::Null), Some(d)) => Some(Value::String(d)),
+        (Some(Value::String(s)), Some(d)) if !s.contains(d.trim_end()) => Some(Value::String(format!("{d}\n{s}"))),
+        (output, _) => output,
     }
 }
 
@@ -333,6 +354,20 @@ fn tool_output(raw: Option<&Value>, content: Option<&Value>) -> Option<Value> {
         }
     }
     (!text.is_empty()).then(|| Value::String(text.join("\n")))
+}
+
+/// The diffs among a tool's content blocks, as unified-style text.
+fn diff_text(content: Option<&Value>) -> Option<String> {
+    let diffs: Vec<_> = content?
+        .as_array()?
+        .iter()
+        .filter(|c| c.get("type").and_then(Value::as_str) == Some("diff"))
+        .map(|c| {
+            let field = |k| str_field(c, k).unwrap_or_default();
+            render_diff(&field("path"), &field("oldText"), &field("newText"))
+        })
+        .collect();
+    (!diffs.is_empty()).then(|| diffs.join("\n"))
 }
 
 fn render_diff(path: &str, old: &str, new: &str) -> String {
@@ -394,6 +429,10 @@ mod typed {
         (!text.is_empty()).then(|| Value::String(text.join("\n")))
     }
 
+    fn contents_diff(content: &[ToolCallContent]) -> Option<String> {
+        diff_text(serde_json::to_value(content).ok().as_ref())
+    }
+
     fn status(s: &ToolCallStatus) -> Option<String> {
         wire(s)
     }
@@ -423,6 +462,7 @@ mod typed {
                         status: status(&tc.status),
                         raw_input: tc.raw_input.clone(),
                         output,
+                        diff: contents_diff(&tc.content),
                     };
                     self.tool(&tc.tool_call_id.0, true, fields, &mut out);
                 }
@@ -434,6 +474,7 @@ mod typed {
                         status: f.status.as_ref().and_then(status),
                         raw_input: f.raw_input.clone(),
                         output,
+                        diff: f.content.as_deref().and_then(contents_diff),
                     };
                     self.tool(&u.tool_call_id.0, false, fields, &mut out);
                 }
@@ -467,6 +508,7 @@ mod typed {
                 status: f.status.as_ref().and_then(status),
                 raw_input: f.raw_input.clone(),
                 output: None,
+                diff: f.content.as_deref().and_then(contents_diff),
             };
             self.tool(&tc.tool_call_id.0, true, fields, &mut out);
             let options = req
@@ -563,6 +605,57 @@ mod tests {
         );
         assert_eq!(s.tool_call("t2").unwrap().state, ToolState::Error);
         assert_eq!(s.approval("7").unwrap().decision, Some(true));
+    }
+
+    #[test]
+    fn approving_once_comes_before_approving_always() {
+        let options = json!([
+            {"optionId":"always","name":"Always allow","kind":"allow_always"},
+            {"optionId":"never","name":"Never","kind":"reject_always"},
+            {"optionId":"once","name":"Allow","kind":"allow_once"},
+            {"optionId":"no","name":"Reject","kind":"reject_once"}
+        ]);
+        let params = json!({"sessionId":"s1","toolCall":{"toolCallId":"t","title":"Run rm"},"options":options});
+        let mut s = Session::new();
+        s.extend(
+            AcpAdapter::new()
+                .push_message(&json!({"jsonrpc":"2.0","id":1,"method":"session/request_permission","params":params})),
+        );
+        #[cfg(feature = "acp")]
+        s.extend(AcpAdapter::new().request_permission(2, &serde_json::from_value(params).unwrap()));
+        for ap in s.pending_approvals() {
+            let first = |approves| ap.options.iter().find(|o| o.approves == approves).unwrap().id.as_str();
+            assert_eq!((first(true), first(false)), ("once", "no"));
+            assert_eq!(ap.options.len(), 4);
+        }
+    }
+
+    #[test]
+    fn a_diff_sent_before_the_result_is_kept() {
+        let call = json!({"sessionUpdate":"tool_call","toolCallId":"t","title":"Edit lib.rs","status":"pending"});
+        let diff = json!({"sessionUpdate":"tool_call_update","toolCallId":"t",
+            "content":[{"type":"diff","path":"lib.rs","oldText":"a","newText":"b"}]});
+        let done = json!({"sessionUpdate":"tool_call_update","toolCallId":"t","status":"completed",
+            "content":[{"type":"content","content":{"type":"text","text":"File updated."}}]});
+        let same = json!({"sessionUpdate":"tool_call_update","toolCallId":"t","status":"completed",
+            "content":[{"type":"diff","path":"lib.rs","oldText":"a","newText":"b"}]});
+        let edit = "--- lib.rs\n+++ lib.rs\n-a\n+b\n";
+        for (last, want) in [(&done, format!("{edit}\nFile updated.")), (&same, edit.to_owned())] {
+            let updates = [&call, &diff, last];
+            let (mut a, mut s) = (AcpAdapter::new(), Session::new());
+            for u in updates {
+                s.extend(a.push_update(u));
+            }
+            assert_eq!(s.tool_call("t").unwrap().output, Some(Value::String(want.clone())));
+            #[cfg(feature = "acp")]
+            {
+                let (mut a, mut s) = (AcpAdapter::new(), Session::new());
+                for u in updates {
+                    s.extend(a.session_update(&serde_json::from_value(u.clone()).unwrap()));
+                }
+                assert_eq!(s.tool_call("t").unwrap().output, Some(Value::String(want)));
+            }
+        }
     }
 
     #[test]
