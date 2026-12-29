@@ -71,34 +71,33 @@ impl SharedLayoutBg {
         let painter = ui.painter().clone();
         let n = self.items.len();
         let base_id = ui.next_auto_id();
-        let rects: Vec<Rect>;
+
         let size;
-        if self.horizontal {
+        let rects: Vec<Rect> = if self.horizontal {
             let ws: Vec<f32> = self.items.iter().map(|it| text_width(&painter, &it.0, 14.0) + 30.0).collect();
             size = vec2(ws.iter().sum::<f32>() + 8.0, 46.0);
             let (outer, _) = ui.allocate_exact_size(size, Sense::hover());
             let mut x = outer.min.x + 4.0;
-            rects = ws
-                .iter()
+            ws.iter()
                 .map(|w| {
                     let r = Rect::from_min_size(pos2(x, outer.min.y + 5.0), vec2(*w, 36.0));
                     x += w;
                     r
                 })
-                .collect();
+                .collect()
         } else {
             let row_h = 60.0;
             size = vec2(self.width, row_h * n as f32);
             let (outer, _) = ui.allocate_exact_size(size, Sense::hover());
-            rects = (0..n)
+            (0..n)
                 .map(|i| {
                     Rect::from_min_size(
                         pos2(outer.min.x, outer.min.y + i as f32 * row_h),
                         vec2(self.width, row_h - 4.0),
                     )
                 })
-                .collect();
-        }
+                .collect()
+        };
         if n == 0 {
             return None;
         }

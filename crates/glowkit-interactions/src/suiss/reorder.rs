@@ -308,6 +308,7 @@ impl egui::Widget for ReorderList<'_> {
             }
         };
         // separators follow the resting layout
+        #[allow(clippy::needless_range_loop)]
         for i in 1..n {
             if Some(i) == lifted || Some(i - 1) == lifted {
                 continue;

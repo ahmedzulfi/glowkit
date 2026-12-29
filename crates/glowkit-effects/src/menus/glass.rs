@@ -279,7 +279,9 @@ impl GlassSurface {
             let lim = m * scale;
             out.indices.extend(
                 src.indices
-                    .chunks_exact(3)
+                    .as_chunks::<3>()
+                    .0
+                    .iter()
                     .filter(|t| {
                         let (a, b, c) = (t[0] as usize, t[1] as usize, t[2] as usize);
                         let (pa, pb, pc) = (src.vertices[a].pos, src.vertices[b].pos, src.vertices[c].pos);
@@ -410,7 +412,9 @@ impl GlassSurface {
                 let dark = |i: u32| scratch.vertices[i as usize].color == Color32::TRANSPARENT;
                 let lit_idx: Vec<u32> = scratch
                     .indices
-                    .chunks_exact(3)
+                    .as_chunks::<3>()
+                    .0
+                    .iter()
                     .filter(|t| !(dark(t[0]) && dark(t[1]) && dark(t[2])))
                     .flatten()
                     .copied()

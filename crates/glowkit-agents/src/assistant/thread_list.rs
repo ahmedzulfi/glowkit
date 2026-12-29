@@ -164,6 +164,7 @@ impl<'a> ThreadListSidebar<'a> {
         if !pinned.is_empty() {
             sections.push(("Pinned".into(), pinned));
         }
+        #[allow(clippy::needless_range_loop)]
         for i in 0..st.entries.len() {
             let e = &st.entries[i];
             if e.pinned || e.archived || !matches(e) {

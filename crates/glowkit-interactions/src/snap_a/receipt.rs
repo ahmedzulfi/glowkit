@@ -189,7 +189,7 @@ fn dashed(ink: &mut Ink, y: f32, w: f32) {
 /// Keep only triangles fully above `max_y` (lines appear as they leave the slot).
 fn clip_y(m: &Mesh, max_y: f32) -> Mesh {
     let mut out = Mesh::default();
-    for t in m.indices.chunks_exact(3) {
+    for t in m.indices.as_chunks::<3>().0 {
         let v = [m.vertices[t[0] as usize], m.vertices[t[1] as usize], m.vertices[t[2] as usize]];
         if v.iter().all(|v| v.pos.y <= max_y) {
             let b = out.vertices.len() as u32;

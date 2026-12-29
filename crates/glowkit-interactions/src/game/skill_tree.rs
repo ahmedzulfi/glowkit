@@ -163,6 +163,7 @@ impl egui::Widget for GameSkillTree<'_> {
         // interaction
         let mut hovered = None;
         let mut try_unlock: Option<usize> = None;
+        #[allow(clippy::needless_range_loop)]
         for i in 0..n {
             let r = ui.interact(
                 Rect::from_center_size(at(self.nodes[i].pos), Vec2::splat(nr * 2.2)),

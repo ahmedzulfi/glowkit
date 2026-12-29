@@ -334,7 +334,7 @@ impl Sheet<'_> {
             let p = map(vtx.pos);
             cache.push((p, cam.project(p)));
         }
-        for t in ink.indices.chunks_exact(3) {
+        for t in ink.indices.as_chunks::<3>().0 {
             let (ia, ib, ic) = (t[0] as usize, t[1] as usize, t[2] as usize);
             let (la, lb, lc) = (ink.vertices[ia].pos, ink.vertices[ib].pos, ink.vertices[ic].pos);
             let local_area = (lb - la).x * (lc - la).y - (lb - la).y * (lc - la).x;
@@ -448,7 +448,7 @@ pub(crate) fn subdivide(m: &Mesh, max_edge: f32) -> Mesh {
     let mut stack: Vec<[u32; 3]> = Vec::new();
     let mut strip: Vec<(u32, u32, f32, f32, u32)> = Vec::new();
     let max2 = max_edge * max_edge;
-    for t in m.indices.chunks_exact(3) {
+    for t in m.indices.as_chunks::<3>().0 {
         stack.push([t[0], t[1], t[2]]);
         while let Some([a, b, c]) = stack.pop() {
             let (pa, pb, pc) =

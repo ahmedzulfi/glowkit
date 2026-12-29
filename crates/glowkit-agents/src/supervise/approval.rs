@@ -231,6 +231,7 @@ impl egui::Widget for ApprovalQueue<'_> {
         let mut saved_cmd: Option<(usize, String)> = None;
         let mut flip_sel: Option<usize> = None;
         let n_items = self.items.len();
+        #[allow(clippy::needless_range_loop)]
         for i in 0..n_items {
             let it = &self.items[i];
             let editing = editing_id == Some(it.id);

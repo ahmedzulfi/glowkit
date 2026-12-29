@@ -145,7 +145,7 @@ pub(crate) fn subdivide_except(mesh: &Mesh, max_len: f32, region: Rect, keep: Re
     let mut stack: Vec<[u32; 3]> = Vec::new();
     let max2 = max_len * max_len;
     let keep_on = keep.is_positive();
-    for tri in mesh.indices.chunks_exact(3) {
+    for tri in mesh.indices.as_chunks::<3>().0 {
         let p = [
             mesh.vertices[tri[0] as usize].pos,
             mesh.vertices[tri[1] as usize].pos,
@@ -276,7 +276,7 @@ pub(crate) fn subdivide_warp<T: Copy>(
             wpos.push(warp(out.vertices[wpos.len()].pos));
         }
     };
-    for tri in mesh.indices.chunks_exact(3) {
+    for tri in mesh.indices.as_chunks::<3>().0 {
         let p = [
             mesh.vertices[tri[0] as usize].pos,
             mesh.vertices[tri[1] as usize].pos,
@@ -642,7 +642,7 @@ impl ConvexClip {
         let mut buf: Vec<Vertex> = Vec::with_capacity(12);
         let mut nxt: Vec<Vertex> = Vec::with_capacity(12);
         let n = self.poly.len();
-        for tri in mesh.indices.chunks_exact(3) {
+        for tri in mesh.indices.as_chunks::<3>().0 {
             let mut all_in = true;
             for &i in tri {
                 let i = i as usize;

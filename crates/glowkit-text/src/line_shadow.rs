@@ -54,7 +54,7 @@ pub(crate) fn striped_galley(
     for row in &galley.rows {
         let src = &row.visuals.mesh;
         let off = pos.to_vec2() + row.pos.to_vec2();
-        for tri in src.indices.chunks_exact(3) {
+        for tri in src.indices.as_chunks::<3>().0 {
             let v: Vec<V> = tri
                 .iter()
                 .map(|&i| {

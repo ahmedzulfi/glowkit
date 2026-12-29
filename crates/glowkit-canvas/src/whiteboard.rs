@@ -559,7 +559,7 @@ impl Document {
                 .iter()
                 .filter_map(|n| n.num().map(|v| v as f32))
                 .collect();
-            s.points = nums.chunks_exact(3).map(|c| InkPoint::new(pos2(c[0], c[1]), c[2])).collect();
+            s.points = nums.as_chunks::<3>().0.iter().map(|c| InkPoint::new(pos2(c[0], c[1]), c[2])).collect();
             doc.shapes.push(s);
         }
         Ok(doc)

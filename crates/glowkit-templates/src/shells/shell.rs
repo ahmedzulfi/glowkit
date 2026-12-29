@@ -385,8 +385,8 @@ impl<'a> AppShell<'a> {
         let side_w = if phone { 0.0 } else { side_full + (RAIL_W - side_full) * c };
         let mut side_rect = None;
         let mut rail_rect = None;
-        let main_rect;
-        match layout {
+
+        let main_rect = match layout {
             ShellLayout::Sidebar | ShellLayout::Inspector => {
                 let s = Rect::from_min_size(rect.min, vec2(side_w, rect.height()));
                 if !phone {
@@ -394,7 +394,7 @@ impl<'a> AppShell<'a> {
                     p.line_segment([s.right_top(), s.right_bottom()], Stroke::new(1.0, t.border));
                     side_rect = Some(s);
                 }
-                main_rect = Rect::from_min_max(pos2(s.max.x, rect.min.y), rect.max);
+                Rect::from_min_max(pos2(s.max.x, rect.min.y), rect.max)
             }
             ShellLayout::Inset => {
                 let s = Rect::from_min_size(rect.min, vec2(side_w, rect.height()));
@@ -420,7 +420,7 @@ impl<'a> AppShell<'a> {
                     Stroke::new(1.0, if t.dark { t.border } else { mix(t.border, t.background, 0.3) }),
                     StrokeKind::Inside,
                 );
-                main_rect = m;
+                m
             }
             ShellLayout::Floating => {
                 let s = Rect::from_min_size(rect.min + vec2(8.0, 8.0), vec2(side_w, rect.height() - 16.0));
@@ -434,8 +434,7 @@ impl<'a> AppShell<'a> {
                     p.rect_stroke(s, t.radius * 1.2, Stroke::new(1.0, t.border), StrokeKind::Inside);
                     side_rect = Some(s);
                 }
-                main_rect =
-                    Rect::from_min_max(pos2(if phone { rect.min.x } else { s.max.x + 8.0 }, rect.min.y), rect.max);
+                Rect::from_min_max(pos2(if phone { rect.min.x } else { s.max.x + 8.0 }, rect.min.y), rect.max)
             }
             ShellLayout::Dual => {
                 let rr = Rect::from_min_size(rect.min, vec2(if phone { 0.0 } else { 60.0 }, rect.height()));
@@ -455,12 +454,10 @@ impl<'a> AppShell<'a> {
                         side_rect = Some(s);
                     }
                 }
-                main_rect = Rect::from_min_max(pos2(rr.max.x + panel_w, rect.min.y), rect.max);
+                Rect::from_min_max(pos2(rr.max.x + panel_w, rect.min.y), rect.max)
             }
-            ShellLayout::TopNav | ShellLayout::BottomNav => {
-                main_rect = rect;
-            }
-        }
+            ShellLayout::TopNav | ShellLayout::BottomNav => rect,
+        };
 
         // inspector region
         let insp_e = if layout == ShellLayout::Inspector && self.inspector.is_some() && !phone {

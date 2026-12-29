@@ -236,6 +236,7 @@ impl egui::Widget for OtpAutofill<'_> {
             st.status_t = now;
             if ok {
                 st.focused = false;
+                #[allow(clippy::needless_range_loop)]
                 for i in 0..n {
                     st.pop_v[i] = 6.0 + i as f32;
                 }

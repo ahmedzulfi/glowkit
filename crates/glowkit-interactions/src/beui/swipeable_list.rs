@@ -98,6 +98,7 @@ impl egui::Widget for SwipeableList {
         // row tops from animated heights
         let mut tops = Vec::with_capacity(n);
         let mut y = rect.min.y + head;
+        #[allow(clippy::needless_range_loop)]
         for i in 0..n {
             tops.push(y);
             y += (ROW_H + GAP) * st.height[i].value.max(0.0);

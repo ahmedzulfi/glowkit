@@ -578,6 +578,7 @@ impl Transform {
     pub fn matrix(&self) -> Mat4 {
         let mut m = self.rotation.to_mat4();
         for (c, s) in [self.scale.x, self.scale.y, self.scale.z].into_iter().enumerate() {
+            #[allow(clippy::needless_range_loop)]
             for r in 0..3 {
                 m.cols[c][r] *= s;
             }
@@ -625,7 +626,9 @@ mod tests {
             * Mat4::scale(vec3(2.0, 0.5, 1.5));
         let inv = m.inverse().unwrap();
         let id = m * inv;
+        #[allow(clippy::needless_range_loop)]
         for c in 0..4 {
+            #[allow(clippy::needless_range_loop)]
             for r in 0..4 {
                 let e = if c == r { 1.0 } else { 0.0 };
                 assert!((id.cols[c][r] - e).abs() < 1e-4);

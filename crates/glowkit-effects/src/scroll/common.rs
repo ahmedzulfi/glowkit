@@ -149,7 +149,7 @@ pub(crate) fn clip_mesh(mesh: &Mesh, poly: &[Pos2], safe: Rect) -> Mesh {
     let inside = |p: Pos2| (0..poly.len()).all(|i| edge_d(i, p) >= 0.0);
     let mut buf: Vec<CV> = Vec::with_capacity(12);
     let mut nxt: Vec<CV> = Vec::with_capacity(12);
-    for tri in mesh.indices.chunks_exact(3) {
+    for tri in mesh.indices.as_chunks::<3>().0 {
         let vs = [&mesh.vertices[tri[0] as usize], &mesh.vertices[tri[1] as usize], &mesh.vertices[tri[2] as usize]];
         let tb = Rect::from_points(&[vs[0].pos, vs[1].pos, vs[2].pos]);
         if !bb.intersects(tb) {

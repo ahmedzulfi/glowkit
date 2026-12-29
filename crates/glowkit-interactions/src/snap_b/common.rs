@@ -174,7 +174,7 @@ pub(crate) fn text_mask(ctx: &Context, text: &str, font: &FontId, grain: bool) -
     for row in &galley.rows {
         let verts = &row.visuals.mesh.vertices;
         let off = row.pos.to_vec2() + Vec2::splat(pad);
-        for q in verts.chunks_exact(4) {
+        for q in verts.as_chunks::<4>().0 {
             let (mut p0, mut p1) = (pos2(f32::MAX, f32::MAX), pos2(f32::MIN, f32::MIN));
             let (mut t0, mut t1) = (pos2(f32::MAX, f32::MAX), pos2(f32::MIN, f32::MIN));
             for v in q {

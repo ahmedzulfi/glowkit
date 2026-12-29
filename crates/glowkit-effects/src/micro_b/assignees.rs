@@ -147,6 +147,7 @@ impl Widget for AssigneePicker<'_> {
         let list = Rect::from_min_size(pos2(rect.min.x, pill.max.y + 10.0), vec2(self.width, list_h));
         let mut hovered_row = None;
         let idle = idle_for(ui, id, ui.rect_contains_pointer(rect));
+        #[allow(clippy::needless_range_loop)]
         for i in 0..n {
             let rr = Rect::from_min_size(
                 pos2(list.min.x + pad, list.min.y + pad + i as f32 * row_h),

@@ -191,6 +191,7 @@ impl egui::Widget for MagneticSelect<'_> {
         let mut settled = true;
         let sub = 4;
         let h = dt / sub as f32;
+        #[allow(clippy::needless_range_loop)]
         for i in 0..n {
             let target = if i == sel {
                 r * if pressing && hit == Some(i) { 1.38 } else { 1.5 }
@@ -208,6 +209,7 @@ impl egui::Widget for MagneticSelect<'_> {
             settled &= nd.radius.is_settled() && (nd.glow - if i == sel { 1.0 } else { 0.0 }).abs() < 0.002;
         }
         for _ in 0..sub {
+            #[allow(clippy::needless_range_loop)]
             for i in 0..n {
                 let hm = home(i, n, r);
                 let nd = &mut st.nodes[i];

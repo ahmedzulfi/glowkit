@@ -169,7 +169,7 @@ impl Widget for PetalDissolve {
         let wind = self.wind;
         let mut idx = 0u64;
         // each glyph quad is two triangles; rebuild quads from consecutive triangle pairs
-        for tri in mesh.indices.chunks_exact(6) {
+        for tri in mesh.indices.as_chunks::<6>().0 {
             let mut vs: Vec<Vertex> = tri.iter().map(|i| mesh.vertices[*i as usize]).collect();
             vs.dedup_by(|a, b| a.pos == b.pos);
             let mut uniq: Vec<Vertex> = Vec::new();

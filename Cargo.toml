@@ -40,8 +40,6 @@ rust-version = "1.95"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/ahmedzulfi/glowkit"
 homepage = "https://glowkit-website-ten.vercel.app/"
-keywords = ["egui", "ui", "animation", "gui", "components"]
-categories = ["gui", "graphics"]
 authors = ["glowkit contributors"]
 
 [workspace.dependencies]

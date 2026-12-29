@@ -269,6 +269,7 @@ impl egui::Widget for SortableStack<'_> {
             }
         };
         let mut draw: Vec<(usize, f32, f32)> = Vec::new(); // (index, y, lift)
+        #[allow(clippy::needless_range_loop)]
         for i in 0..n {
             let kid = id.with(("sort_item", &self.items[i].title));
             let dragged = drag.map(|d| d.0) == Some(i);

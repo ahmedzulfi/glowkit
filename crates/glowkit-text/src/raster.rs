@@ -50,7 +50,7 @@ fn quads(galley: &Galley) -> Vec<Quad> {
     let mut out = Vec::new();
     for row in &galley.rows {
         let off = row.pos.to_vec2();
-        for chunk in row.visuals.mesh.vertices.chunks_exact(4) {
+        for chunk in row.visuals.mesh.vertices.as_chunks::<4>().0 {
             let mut pos = Rect::NOTHING;
             let mut uv = Rect::NOTHING;
             for v in chunk {
