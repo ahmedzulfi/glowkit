@@ -1,0 +1,42 @@
+# Publishes every glowkit crate to crates.io. Started by hand from the Actions tab, on main only.
+#
+# Needs a repository secret called CARGO_REGISTRY_TOKEN: a crates.io token with the publish-new and
+# publish-update scopes. New crates can't use trusted publishing for their first version. Once 0.1.0
+# is out, set up trusted publishing on crates.io and delete the token.
+name: Publish to crates.io
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Only check that everything packages; upload nothing
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    # the first release is 18 new crates: 5 at once, then 1 every 10 minutes
+    timeout-minutes: 330
+    steps:
+      # no third-party actions in the job that sees the token
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - run: sudo apt-get update && sudo apt-get install -y libxkbcommon-dev libgtk-3-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libssl-dev
+      - name: Check that every crate packages
+        run: ./scripts/publish.sh --dry-run
+      - name: Publish
+        if: ${{ !inputs.dry_run }}
+        run: ./scripts/publish.sh
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}

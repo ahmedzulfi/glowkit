@@ -1,11 +1,16 @@
 #!/usr/bin/env bash
 # Publish every glowkit crate to crates.io in dependency order.
 #
-#   ./scripts/publish.sh            publish for real (needs `cargo login` first)
+#   ./scripts/publish.sh            publish for real (needs CARGO_REGISTRY_TOKEN or `cargo login`)
 #   ./scripts/publish.sh --dry-run  package and verify each crate without uploading
-#   PAUSE=60 ./scripts/publish.sh   seconds to wait between crates (default 30), so the index
-#                                   has the previous crate before the next one depends on it
-#   FROM=glowkit-ai ./scripts/publish.sh   resume from a crate after a failure
+#   FROM=glowkit-ai ./scripts/publish.sh   start from a crate
+#
+# Safe to run again after a failure: versions already on crates.io are skipped.
+#
+# crates.io lets an account create 5 new crates at once and then 1 every 10 minutes, so the first
+# release waits between crates and takes a little over 2 hours. When crates.io says "too many
+# requests" the script waits (WAIT seconds, default 630) and tries that crate again. New versions
+# of existing crates have a much higher limit and go straight through.
 #
 # --dry-run uses `cargo publish --workspace --dry-run` (cargo 1.90+), which packages and verifies
 # every crate against a local overlay of its unpublished siblings, so all of them can be checked
@@ -18,11 +23,46 @@ DRY_RUN=0
 for arg in "$@"; do
   case "$arg" in
     --dry-run) DRY_RUN=1 ;;
-    -h|--help) sed -n '2,13p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,20p' "$0"; exit 0 ;;
     *) echo "unknown argument: $arg" >&2; exit 2 ;;
   esac
 done
-PAUSE="${PAUSE:-30}"
+WAIT="${WAIT:-630}"
+
+version_of() {
+  cargo metadata --no-deps --format-version 1 --locked | jq -r --arg n "$1" '.packages[] | select(.name == $n) | .version'
+}
+
+# Whether crates.io already has this exact version (read from the index cargo itself uses).
+is_published() {
+  curl -fsS --retry 3 "https://index.crates.io/${1:0:2}/${1:2:2}/$1" 2>/dev/null \
+    | jq -e --arg v "$2" 'select(.vers == $v)' > /dev/null
+}
+
+# Publish one crate, waiting out the new-crate limit.
+publish() {
+  local crate="$1" version log try
+  version="$(version_of "$crate")"
+  if is_published "$crate" "$version"; then
+    echo "==> $crate $version is already on crates.io"
+    return
+  fi
+  log="$(mktemp)"
+  for try in 1 2 3 4 5; do
+    echo "==> cargo publish -p $crate ($version)"
+    # cargo waits until the index has the crate, so the next one can depend on it
+    if cargo publish --locked -p "$crate" 2>&1 | tee "$log"; then
+      return
+    fi
+    if ! grep -qiE '429|too many requests|published too many' "$log"; then
+      echo "publishing $crate failed; fix it and run the script again" >&2
+      return 1
+    fi
+    echo "    crates.io's limit for new crates; trying again in ${WAIT}s"
+    sleep "$WAIT"
+  done
+  return 1
+}
 
 # Dependency order (each crate only depends on crates above it):
 #   glowkit-core
@@ -93,12 +133,7 @@ for crate in "${CRATES[@]}"; do
       fi
     fi
   else
-    echo "==> cargo publish -p $crate"
-    cargo publish --locked -p "$crate"
-    if [[ "$crate" != "${CRATES[-1]}" ]]; then
-      echo "    waiting ${PAUSE}s for the index"
-      sleep "$PAUSE"
-    fi
+    publish "$crate"
   fi
 done
 

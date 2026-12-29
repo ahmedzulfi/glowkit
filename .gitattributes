@@ -1,0 +1,3 @@
+# The website is generated; keep it out of GitHub's language bar and diffs.
+website/** linguist-generated=true
+crates/glowkit-cli/registry.json linguist-generated=true
