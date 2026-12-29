@@ -48,10 +48,14 @@ publish() {
     return
   fi
   log="$(mktemp)"
+  local flags=(--locked)
+  # its sources.bundle is generated and gitignored, which cargo counts as an uncommitted change
+  # (the check above already made sure everything else is committed)
+  [[ "$crate" == glowkit-cli ]] && flags+=(--allow-dirty)
   for try in 1 2 3 4 5; do
     echo "==> cargo publish -p $crate ($version)"
     # cargo waits until the index has the crate, so the next one can depend on it
-    if cargo publish --locked -p "$crate" 2>&1 | tee "$log"; then
+    if cargo publish "${flags[@]}" -p "$crate" 2>&1 | tee "$log"; then
       return
     fi
     if ! grep -qiE '429|too many requests|published too many' "$log"; then
