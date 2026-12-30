@@ -4,13 +4,11 @@
 
 **Native Rust apps that don't look like debug tools. 683 animated components for egui.**
 
-[![crates.io](https://img.shields.io/crates/v/glowkit.svg)](https://crates.io/crates/glowkit)
-[![docs.rs](https://img.shields.io/docsrs/glowkit)](https://docs.rs/glowkit)
 [![CI](https://github.com/ahmedzulfi/glowkit/actions/workflows/ci.yml/badge.svg)](https://github.com/ahmedzulfi/glowkit/actions/workflows/ci.yml)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
 [![made with egui](https://img.shields.io/badge/made%20with-egui-6e56cf)](https://github.com/emilk/egui)
 
-[Website](https://glowkit-website-ten.vercel.app/) · [Live gallery](https://glowkit-website-ten.vercel.app/gallery/) · [Catalog](CATALOG.md) · [Benchmarks](https://glowkit-website-ten.vercel.app/benchmarks.html) · [Docs](https://docs.rs/glowkit)
+[Website](https://glowkit-website-ten.vercel.app/) · [Live gallery](https://glowkit-website-ten.vercel.app/gallery/) · [Catalog](CATALOG.md) · [Benchmarks](https://glowkit-website-ten.vercel.app/benchmarks.html)
 
 <img src="https://raw.githubusercontent.com/ahmedzulfi/glowkit/main/assets/readme/hero.webp" alt="glowkit components recorded from the live gallery: a streaming agent thread, an agent sessions app, a trading terminal, a game menu, a refracting glass panel and a 3D particle morph" width="100%">
 
