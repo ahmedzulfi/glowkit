@@ -21,8 +21,11 @@ dialogs, chat and agent views, game menus and whole app templates, running nativ
 macOS and Linux, and in the browser.
 
 ```bash
-cargo add glowkit eframe
+cargo add eframe
+cargo add glowkit --git https://github.com/ahmedzulfi/glowkit
 ```
+
+The crates.io release is on its way. Until then, install it from GitHub as above.
 
 ## An app made with it
 
@@ -79,7 +82,7 @@ Requires Rust 1.95 or newer (egui 0.37's minimum).
 
 ```toml
 [dependencies]
-glowkit = "0.1"
+glowkit = { git = "https://github.com/ahmedzulfi/glowkit" } # "0.1" once it is on crates.io
 eframe = "0.37"
 ```
 
