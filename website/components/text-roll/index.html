@@ -32,7 +32,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/site.css">
 <style>.k{color:#6d28d9}.s{color:#166534}.t{color:#9a3f07}.f{color:#1d4ed8}.c{color:#6b6b74}.n{color:#a8350a}@media (prefers-color-scheme:dark){.k{color:#c792ea}.s{color:#c3e88d}.t{color:#ffcb6b}.f{color:#82aaff}.c{color:#8a90a6}.n{color:#f78c6c}}</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Text Roll (glowkit)","description":"Letters roll up and out while copies roll in from below, staggered. Holds while hovered; great for menus.","url":"https://glowkit-website-ten.vercel.app/components/text-roll/","codeRepository":"https://github.com/ahmedzulfi/glowkit","programmingLanguage":{"@type":"ComputerLanguage","name":"Rust"},"runtimePlatform":"egui 0.37 (Windows, macOS, Linux, WebAssembly)","codeSampleType":"code snippet","text":"use glowkit::prelude::*;\nuse glowkit::text::TextRoll;\n\nui.add(TextRoll::new(\"Hover me\").size(48.0));\nui.add(TextRoll::new(\"Looping\").trigger(Trigger::Loop { pause_ms: 800 }));","license":"https://spdx.org/licenses/MIT.html","keywords":"Text Roll, Text Animations, Rust, egui, animated UI, Text Roll, Text Roll, Flip Text","isPartOf":{"@type":"SoftwareSourceCode","name":"glowkit","codeRepository":"https://github.com/ahmedzulfi/glowkit"},"dateModified":"2026-11-23","image":"https://glowkit-website-ten.vercel.app/img/c/text-roll.webp"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Text Roll (glowkit)","description":"Letters roll up and out while copies roll in from below, staggered. Holds while hovered; great for menus.","url":"https://glowkit-website-ten.vercel.app/components/text-roll/","codeRepository":"https://github.com/ahmedzulfi/glowkit","programmingLanguage":{"@type":"ComputerLanguage","name":"Rust"},"runtimePlatform":"egui 0.37 (Windows, macOS, Linux, WebAssembly)","codeSampleType":"code snippet","text":"use glowkit::prelude::*;\nuse glowkit::text::TextRoll;\n\nui.add(TextRoll::new(\"Hover me\").size(48.0));\nui.add(TextRoll::new(\"Looping\").trigger(Trigger::Loop { pause_ms: 800 }));","license":"https://spdx.org/licenses/MIT.html","keywords":"Text Roll, Text Animations, Rust, egui, animated UI, Text Roll, Text Roll, Flip Text","isPartOf":{"@type":"SoftwareSourceCode","name":"glowkit","codeRepository":"https://github.com/ahmedzulfi/glowkit"},"dateModified":"2026-12-30","image":"https://glowkit-website-ten.vercel.app/img/c/text-roll.webp"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://glowkit-website-ten.vercel.app/"},{"@type":"ListItem","position":2,"name":"Components","item":"https://glowkit-website-ten.vercel.app/components/"},{"@type":"ListItem","position":3,"name":"Text Animations","item":"https://glowkit-website-ten.vercel.app/components/text-animations/"},{"@type":"ListItem","position":4,"name":"Text Roll","item":"https://glowkit-website-ten.vercel.app/components/text-roll/"}]}</script>
 </head>
 <body>
@@ -55,22 +55,22 @@
 <figure class="shot"><img src="../../img/c/text-roll.webp" width="1200" height="630" alt="Text Roll, a glowkit text component, rendered in the light theme" fetchpriority="high"><figcaption>Screenshot of the live demo. <a class="link" href="../../gallery/#text-roll">Open it in the gallery</a> to interact with it and change the theme.</figcaption></figure>
 <h2>Usage</h2>
 <p>Add glowkit next to eframe:</p>
-<pre><code class="language-bash">cargo add glowkit eframe</code></pre>
+<pre><code class="language-bash">cargo add eframe@0.37
+cargo add glowkit --git https://github.com/ahmedzulfi/glowkit</code></pre>
 <p>Then draw it inside any egui <code>Ui</code>:</p>
 <pre><code class="language-rust"><span class="k">use</span> glowkit::prelude::*;
 <span class="k">use</span> glowkit::text::<span class="t">TextRoll</span>;
 
 ui.<span class="f">add</span>(<span class="t">TextRoll</span>::<span class="f">new</span>(<span class="s">&quot;Hover me&quot;</span>).<span class="f">size</span>(<span class="n">48.0</span>));
 ui.<span class="f">add</span>(<span class="t">TextRoll</span>::<span class="f">new</span>(<span class="s">&quot;Looping&quot;</span>).<span class="f">trigger</span>(<span class="t">Trigger</span>::<span class="t">Loop</span> { pause_ms: <span class="n">800</span> }));</code></pre>
-<p>Prefer to own the code? The glowkit CLI copies this component's source into your project, shadcn-style:</p><pre><code class="language-bash">cargo install glowkit-cli
-glowkit add text-roll</code></pre>
+
 <h2>Equivalent to</h2><p>If you know this pattern from Motion Primitives, Cult UI and Magic UI, Text Roll is the Rust version: an original egui implementation, not a port, that runs natively and in WebAssembly.</p><ul class="equiv"><li><b>Text Roll</b><span><a class="link" href="https://motion-primitives.com" rel="nofollow noopener">Motion Primitives</a></span></li><li><b>Text Roll</b><span>Cult UI</span></li><li><b>Flip Text</b><span><a class="link" href="https://magicui.design" rel="nofollow noopener">Magic UI</a></span></li></ul>
 <h2>About Text Roll</h2>
 <p>Text Roll is one of 57 components in glowkit's Text Animations category. It lives in the <code>glowkit-text</code> crate, enabled by the <code>text</code> feature of <code>glowkit</code> (on by default). It reads its colors from the active glowkit theme, so it matches the rest of your app in light, dark or a custom brand theme, and every color, size and timing has a setter to override it.</p>
 <p class="muted">Per-glyph text effects drawn straight into egui: shimmering and gradient text, blur and split reveals, decrypting and scrambling characters, typewriters, rotating words, counters that roll to a value, glitch, wave and proximity effects. Each one is a single widget you add with ui.add().</p>
 </article>
 <aside>
-<div class="box"><h2>Install</h2><pre><code class="language-bash">cargo add glowkit</code></pre><ul><li><a href="https://docs.rs/glowkit">API docs on docs.rs</a></li><li><a href="https://github.com/ahmedzulfi/glowkit/tree/main/crates/glowkit-text">glowkit-text source</a></li></ul></div>
+<div class="box"><h2>Install</h2><pre><code class="language-bash">cargo add glowkit --git https://github.com/ahmedzulfi/glowkit</code></pre><ul><li><a href="https://github.com/ahmedzulfi/glowkit/tree/main/crates/glowkit-text">glowkit-text source</a></li></ul></div>
 <div class="box"><h2>Text Animations</h2><ul><li><a href="../../components/scramble-hover/">Scramble Hover</a></li><li><a href="../../components/wave-text/">Wave Text</a></li><li><a href="../../components/blur-text/">Blur Text</a></li><li><a href="../../components/rotating-text/">Rotating Text</a></li><li><a href="../../components/morphing-text/">Morphing Text</a></li><li><a href="../../components/split-text/">Split Text</a></li><li><a href="../../components/text-animations/">All 57 Text Animations components</a></li></ul></div>
 </aside>
 </div>
@@ -82,8 +82,8 @@ glowkit add text-roll</code></pre>
 <div class="cols4">
 <div><h2>glowkit</h2><ul>
 <li><a href="../../">Home</a></li><li><a href="../../gallery/">Live gallery</a></li><li><a href="../../components/">All components</a></li>
-<li><a href="../../benchmarks.html">Benchmarks</a></li><li><a href="https://docs.rs/glowkit">API docs (docs.rs)</a></li>
-<li><a href="https://crates.io/crates/glowkit">crates.io</a></li><li><a href="https://github.com/ahmedzulfi/glowkit">GitHub</a></li></ul></div>
+<li><a href="../../benchmarks.html">Benchmarks</a></li>
+<li><a href="https://github.com/ahmedzulfi/glowkit">GitHub</a></li></ul></div>
 <div><h2>Build</h2><ul>
 <li><a href="../../agents/">AI agent UIs</a></li><li><a href="../../dashboards/">Dashboards</a></li>
 <li><a href="../../games/">Game menus and HUDs</a></li><li><a href="../../motion/">Motion engine</a></li>

@@ -32,7 +32,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/site.css">
 <style>.k{color:#6d28d9}.s{color:#166534}.t{color:#9a3f07}.f{color:#1d4ed8}.c{color:#6b6b74}.n{color:#a8350a}@media (prefers-color-scheme:dark){.k{color:#c792ea}.s{color:#c3e88d}.t{color:#ffcb6b}.f{color:#82aaff}.c{color:#8a90a6}.n{color:#f78c6c}}</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Hover Image List (glowkit)","description":"Big project titles; hovering one summons a photo that trails the pointer on a spring, tilting as it moves and sliding to the next image.","url":"https://glowkit-website-ten.vercel.app/components/hover-image-list/","codeRepository":"https://github.com/ahmedzulfi/glowkit","programmingLanguage":{"@type":"ComputerLanguage","name":"Rust"},"runtimePlatform":"egui 0.37 (Windows, macOS, Linux, WebAssembly)","codeSampleType":"code snippet","text":"use glowkit::prelude::*;\nuse glowkit::interactions::HoverImageList;\n\nui.add(HoverImageList::new(&[(\"Northern Lights\", \"Field study\"), (\"Salt Flats\", \"Long exposure\")]).lag(50.0).tilt(50.0));","license":"https://spdx.org/licenses/MIT.html","keywords":"Hover Image List, Cursor & Interaction, Rust, egui, animated UI, Hover Image","isPartOf":{"@type":"SoftwareSourceCode","name":"glowkit","codeRepository":"https://github.com/ahmedzulfi/glowkit"},"dateModified":"2026-11-23","image":"https://glowkit-website-ten.vercel.app/img/c/hover-image-list.webp"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Hover Image List (glowkit)","description":"Big project titles; hovering one summons a photo that trails the pointer on a spring, tilting as it moves and sliding to the next image.","url":"https://glowkit-website-ten.vercel.app/components/hover-image-list/","codeRepository":"https://github.com/ahmedzulfi/glowkit","programmingLanguage":{"@type":"ComputerLanguage","name":"Rust"},"runtimePlatform":"egui 0.37 (Windows, macOS, Linux, WebAssembly)","codeSampleType":"code snippet","text":"use glowkit::prelude::*;\nuse glowkit::interactions::HoverImageList;\n\nui.add(HoverImageList::new(&[(\"Northern Lights\", \"Field study\"), (\"Salt Flats\", \"Long exposure\")]).lag(50.0).tilt(50.0));","license":"https://spdx.org/licenses/MIT.html","keywords":"Hover Image List, Cursor & Interaction, Rust, egui, animated UI, Hover Image","isPartOf":{"@type":"SoftwareSourceCode","name":"glowkit","codeRepository":"https://github.com/ahmedzulfi/glowkit"},"dateModified":"2026-12-30","image":"https://glowkit-website-ten.vercel.app/img/c/hover-image-list.webp"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://glowkit-website-ten.vercel.app/"},{"@type":"ListItem","position":2,"name":"Components","item":"https://glowkit-website-ten.vercel.app/components/"},{"@type":"ListItem","position":3,"name":"Cursor & Interaction","item":"https://glowkit-website-ten.vercel.app/components/cursor-interaction/"},{"@type":"ListItem","position":4,"name":"Hover Image List","item":"https://glowkit-website-ten.vercel.app/components/hover-image-list/"}]}</script>
 </head>
 <body>
@@ -55,21 +55,21 @@
 <figure class="shot"><img src="../../img/c/hover-image-list.webp" width="1200" height="630" alt="Hover Image List, a glowkit cursor component, rendered in the light theme" fetchpriority="high"><figcaption>Screenshot of the live demo. <a class="link" href="../../gallery/#hover-image-list">Open it in the gallery</a> to interact with it and change the theme.</figcaption></figure>
 <h2>Usage</h2>
 <p>Add glowkit next to eframe:</p>
-<pre><code class="language-bash">cargo add glowkit eframe</code></pre>
+<pre><code class="language-bash">cargo add eframe@0.37
+cargo add glowkit --git https://github.com/ahmedzulfi/glowkit</code></pre>
 <p>Then draw it inside any egui <code>Ui</code>:</p>
 <pre><code class="language-rust"><span class="k">use</span> glowkit::prelude::*;
 <span class="k">use</span> glowkit::interactions::<span class="t">HoverImageList</span>;
 
 ui.<span class="f">add</span>(<span class="t">HoverImageList</span>::<span class="f">new</span>(&amp;[(<span class="s">&quot;Northern Lights&quot;</span>, <span class="s">&quot;Field study&quot;</span>), (<span class="s">&quot;Salt Flats&quot;</span>, <span class="s">&quot;Long exposure&quot;</span>)]).<span class="f">lag</span>(<span class="n">50.0</span>).<span class="f">tilt</span>(<span class="n">50.0</span>));</code></pre>
-<p>Prefer to own the code? The glowkit CLI copies this component's source into your project, shadcn-style:</p><pre><code class="language-bash">cargo install glowkit-cli
-glowkit add hover-image-list</code></pre>
+
 <h2>Equivalent to</h2><p>If you know this pattern from ObsidianUI, Hover Image List is the Rust version: an original egui implementation, not a port, that runs natively and in WebAssembly.</p><ul class="equiv"><li><b>Hover Image</b><span><a class="link" href="https://obsidianui.dev" rel="nofollow noopener">ObsidianUI</a></span></li></ul>
 <h2>About Hover Image List</h2>
 <p>Hover Image List is one of 29 components in glowkit's Cursor &amp; Interaction category. It lives in the <code>glowkit-interactions</code> crate, enabled by the <code>interactions</code> feature of <code>glowkit</code> (on by default). It reads its colors from the active glowkit theme, so it matches the rest of your app in light, dark or a custom brand theme, and every color, size and timing has a setter to override it.</p>
 <p class="muted">Pointer-driven effects: click sparks and ripples, ribbon, pixel and image trails, smooth and target cursors, magnets, confetti and fireworks, lenses, scratch-to-reveal and before/after compare sliders.</p>
 </article>
 <aside>
-<div class="box"><h2>Install</h2><pre><code class="language-bash">cargo add glowkit</code></pre><ul><li><a href="https://docs.rs/glowkit">API docs on docs.rs</a></li><li><a href="https://github.com/ahmedzulfi/glowkit/tree/main/crates/glowkit-interactions">glowkit-interactions source</a></li></ul></div>
+<div class="box"><h2>Install</h2><pre><code class="language-bash">cargo add glowkit --git https://github.com/ahmedzulfi/glowkit</code></pre><ul><li><a href="https://github.com/ahmedzulfi/glowkit/tree/main/crates/glowkit-interactions">glowkit-interactions source</a></li></ul></div>
 <div class="box"><h2>Cursor &amp; Interaction</h2><ul><li><a href="../../components/hover-image-reveal/">Hover Image Reveal</a></li><li><a href="../../components/card-trail/">Card Trail</a></li><li><a href="../../components/animated-tooltip/">Animated Tooltip</a></li><li><a href="../../components/following-pointer/">Following Pointer</a></li><li><a href="../../components/svg-mask-effect/">Mask Reveal</a></li><li><a href="../../components/fluid-trail/">Fluid Trail</a></li><li><a href="../../components/cursor-interaction/">All 29 Cursor &amp; Interaction components</a></li></ul></div>
 </aside>
 </div>
@@ -81,8 +81,8 @@ glowkit add hover-image-list</code></pre>
 <div class="cols4">
 <div><h2>glowkit</h2><ul>
 <li><a href="../../">Home</a></li><li><a href="../../gallery/">Live gallery</a></li><li><a href="../../components/">All components</a></li>
-<li><a href="../../benchmarks.html">Benchmarks</a></li><li><a href="https://docs.rs/glowkit">API docs (docs.rs)</a></li>
-<li><a href="https://crates.io/crates/glowkit">crates.io</a></li><li><a href="https://github.com/ahmedzulfi/glowkit">GitHub</a></li></ul></div>
+<li><a href="../../benchmarks.html">Benchmarks</a></li>
+<li><a href="https://github.com/ahmedzulfi/glowkit">GitHub</a></li></ul></div>
 <div><h2>Build</h2><ul>
 <li><a href="../../agents/">AI agent UIs</a></li><li><a href="../../dashboards/">Dashboards</a></li>
 <li><a href="../../games/">Game menus and HUDs</a></li><li><a href="../../motion/">Motion engine</a></li>

@@ -32,7 +32,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/site.css">
 <style>.k{color:#6d28d9}.s{color:#166534}.t{color:#9a3f07}.f{color:#1d4ed8}.c{color:#6b6b74}.n{color:#a8350a}@media (prefers-color-scheme:dark){.k{color:#c792ea}.s{color:#c3e88d}.t{color:#ffcb6b}.f{color:#82aaff}.c{color:#8a90a6}.n{color:#f78c6c}}</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Layout Animation (glowkit)","description":"Items glide between layouts (grid ↔ list, shuffle) instead of jumping: FLIP-style layout animation keyed by identity.","url":"https://glowkit-website-ten.vercel.app/components/layout-animation/","codeRepository":"https://github.com/ahmedzulfi/glowkit","programmingLanguage":{"@type":"ComputerLanguage","name":"Rust"},"runtimePlatform":"egui 0.37 (Windows, macOS, Linux, WebAssembly)","codeSampleType":"code snippet","text":"use glowkit::prelude::*;\nuse glowkit::motion::LayoutAnim;\n\nLayoutAnim::new(id).show(ui, |layout, ui| {\n    for (i, item) in items.iter().enumerate() {\n        let target = if grid { grid_cell(i) } else { list_row(i) };\n        layout.item_at(ui, item.id, target, |ui| draw_item(ui, item));\n    }\n});","license":"https://spdx.org/licenses/MIT.html","keywords":"Layout Animation, Motion Engine, Rust, egui, animated UI, layout prop, Auto Animate, Flip plugin, React Flip Toolkit","isPartOf":{"@type":"SoftwareSourceCode","name":"glowkit","codeRepository":"https://github.com/ahmedzulfi/glowkit"},"dateModified":"2026-11-23","image":"https://glowkit-website-ten.vercel.app/img/c/layout-animation.webp"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Layout Animation (glowkit)","description":"Items glide between layouts (grid ↔ list, shuffle) instead of jumping: FLIP-style layout animation keyed by identity.","url":"https://glowkit-website-ten.vercel.app/components/layout-animation/","codeRepository":"https://github.com/ahmedzulfi/glowkit","programmingLanguage":{"@type":"ComputerLanguage","name":"Rust"},"runtimePlatform":"egui 0.37 (Windows, macOS, Linux, WebAssembly)","codeSampleType":"code snippet","text":"use glowkit::prelude::*;\nuse glowkit::motion::LayoutAnim;\n\nLayoutAnim::new(id).show(ui, |layout, ui| {\n    for (i, item) in items.iter().enumerate() {\n        let target = if grid { grid_cell(i) } else { list_row(i) };\n        layout.item_at(ui, item.id, target, |ui| draw_item(ui, item));\n    }\n});","license":"https://spdx.org/licenses/MIT.html","keywords":"Layout Animation, Motion Engine, Rust, egui, animated UI, layout prop, Auto Animate, Flip plugin, React Flip Toolkit","isPartOf":{"@type":"SoftwareSourceCode","name":"glowkit","codeRepository":"https://github.com/ahmedzulfi/glowkit"},"dateModified":"2026-12-30","image":"https://glowkit-website-ten.vercel.app/img/c/layout-animation.webp"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://glowkit-website-ten.vercel.app/"},{"@type":"ListItem","position":2,"name":"Components","item":"https://glowkit-website-ten.vercel.app/components/"},{"@type":"ListItem","position":3,"name":"Motion Engine","item":"https://glowkit-website-ten.vercel.app/components/motion-engine/"},{"@type":"ListItem","position":4,"name":"Layout Animation","item":"https://glowkit-website-ten.vercel.app/components/layout-animation/"}]}</script>
 </head>
 <body>
@@ -55,7 +55,8 @@
 <figure class="shot"><img src="../../img/c/layout-animation.webp" width="1200" height="630" alt="Layout Animation, a glowkit motion engine component, rendered in the light theme" fetchpriority="high"><figcaption>Screenshot of the live demo. <a class="link" href="../../gallery/#layout-animation">Open it in the gallery</a> to interact with it and change the theme.</figcaption></figure>
 <h2>Usage</h2>
 <p>Add glowkit next to eframe:</p>
-<pre><code class="language-bash">cargo add glowkit eframe</code></pre>
+<pre><code class="language-bash">cargo add eframe@0.37
+cargo add glowkit --git https://github.com/ahmedzulfi/glowkit</code></pre>
 <p>Then draw it inside any egui <code>Ui</code>:</p>
 <pre><code class="language-rust"><span class="k">use</span> glowkit::prelude::*;
 <span class="k">use</span> glowkit::motion::<span class="t">LayoutAnim</span>;
@@ -66,15 +67,14 @@
         layout.<span class="f">item_at</span>(ui, item.id, target, |ui| <span class="f">draw_item</span>(ui, item));
     }
 });</code></pre>
-<p>Prefer to own the code? The glowkit CLI copies this component's source into your project, shadcn-style:</p><pre><code class="language-bash">cargo install glowkit-cli
-glowkit add layout-animation</code></pre>
+
 <h2>Equivalent to</h2><p>If you know this pattern from Framer Motion and GSAP, Layout Animation is the Rust version: an original egui implementation, not a port, that runs natively and in WebAssembly.</p><ul class="equiv"><li><b>layout prop</b><span>Framer Motion</span></li><li><b>Auto Animate</b></li><li><b>Flip plugin</b><span>GSAP</span></li><li><b>React Flip Toolkit</b></li></ul>
 <h2>About Layout Animation</h2>
 <p>Layout Animation is one of 17 components in glowkit's Motion Engine category. It lives in the <code>glowkit-motion</code> crate, enabled by the <code>motion</code> feature of <code>glowkit</code> (on by default). It reads its colors from the active glowkit theme, so it matches the rest of your app in light, dark or a custom brand theme, and every color, size and timing has a setter to override it.</p>
 <p class="muted">The engine under every glowkit animation, exposed for your own UI: springs, keyframes, GSAP-style timelines, variants with stagger, enter and exit presence, FLIP layout animation, shared elements, drag with inertia and snapping, scroll-linked values, motion paths and shape morphing.</p>
 </article>
 <aside>
-<div class="box"><h2>Install</h2><pre><code class="language-bash">cargo add glowkit</code></pre><ul><li><a href="https://docs.rs/glowkit">API docs on docs.rs</a></li><li><a href="https://github.com/ahmedzulfi/glowkit/tree/main/crates/glowkit-motion">glowkit-motion source</a></li></ul></div>
+<div class="box"><h2>Install</h2><pre><code class="language-bash">cargo add glowkit --git https://github.com/ahmedzulfi/glowkit</code></pre><ul><li><a href="https://github.com/ahmedzulfi/glowkit/tree/main/crates/glowkit-motion">glowkit-motion source</a></li></ul></div>
 <div class="box"><h2>Motion Engine</h2><ul><li><a href="../../components/shared-element/">Shared Element</a></li><li><a href="../../components/presence/">Presence</a></li><li><a href="../../components/motion-timeline/">Timeline</a></li><li><a href="../../components/shape-morph/">Shape Morph</a></li><li><a href="../../components/reorder/">Reorder List</a></li><li><a href="../../components/spring-playground/">Spring Playground</a></li><li><a href="../../components/motion-engine/">All 17 Motion Engine components</a></li></ul></div>
 </aside>
 </div>
@@ -86,8 +86,8 @@ glowkit add layout-animation</code></pre>
 <div class="cols4">
 <div><h2>glowkit</h2><ul>
 <li><a href="../../">Home</a></li><li><a href="../../gallery/">Live gallery</a></li><li><a href="../../components/">All components</a></li>
-<li><a href="../../benchmarks.html">Benchmarks</a></li><li><a href="https://docs.rs/glowkit">API docs (docs.rs)</a></li>
-<li><a href="https://crates.io/crates/glowkit">crates.io</a></li><li><a href="https://github.com/ahmedzulfi/glowkit">GitHub</a></li></ul></div>
+<li><a href="../../benchmarks.html">Benchmarks</a></li>
+<li><a href="https://github.com/ahmedzulfi/glowkit">GitHub</a></li></ul></div>
 <div><h2>Build</h2><ul>
 <li><a href="../../agents/">AI agent UIs</a></li><li><a href="../../dashboards/">Dashboards</a></li>
 <li><a href="../../games/">Game menus and HUDs</a></li><li><a href="../../motion/">Motion engine</a></li>

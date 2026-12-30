@@ -32,7 +32,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/site.css">
 <style>.k{color:#6d28d9}.s{color:#166534}.t{color:#9a3f07}.f{color:#1d4ed8}.c{color:#6b6b74}.n{color:#a8350a}@media (prefers-color-scheme:dark){.k{color:#c792ea}.s{color:#c3e88d}.t{color:#ffcb6b}.f{color:#82aaff}.c{color:#8a90a6}.n{color:#f78c6c}}</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Palette (glowkit)","description":"A set of colours that go together; press for a new palette and it washes across, swatch by swatch.","url":"https://glowkit-website-ten.vercel.app/components/palette/","codeRepository":"https://github.com/ahmedzulfi/glowkit","programmingLanguage":{"@type":"ComputerLanguage","name":"Rust"},"runtimePlatform":"egui 0.37 (Windows, macOS, Linux, WebAssembly)","codeSampleType":"code snippet","text":"use glowkit::prelude::*;\nuse glowkit::effects::PaletteSwatches;\n\nui.add(PaletteSwatches::new().colors(4).corner(14.0));","license":"https://spdx.org/licenses/MIT.html","keywords":"Palette, Micro-interactions, Rust, egui, animated UI, Palette","isPartOf":{"@type":"SoftwareSourceCode","name":"glowkit","codeRepository":"https://github.com/ahmedzulfi/glowkit"},"dateModified":"2026-11-23","image":"https://glowkit-website-ten.vercel.app/img/c/palette.webp"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Palette (glowkit)","description":"A set of colours that go together; press for a new palette and it washes across, swatch by swatch.","url":"https://glowkit-website-ten.vercel.app/components/palette/","codeRepository":"https://github.com/ahmedzulfi/glowkit","programmingLanguage":{"@type":"ComputerLanguage","name":"Rust"},"runtimePlatform":"egui 0.37 (Windows, macOS, Linux, WebAssembly)","codeSampleType":"code snippet","text":"use glowkit::prelude::*;\nuse glowkit::effects::PaletteSwatches;\n\nui.add(PaletteSwatches::new().colors(4).corner(14.0));","license":"https://spdx.org/licenses/MIT.html","keywords":"Palette, Micro-interactions, Rust, egui, animated UI, Palette","isPartOf":{"@type":"SoftwareSourceCode","name":"glowkit","codeRepository":"https://github.com/ahmedzulfi/glowkit"},"dateModified":"2026-12-30","image":"https://glowkit-website-ten.vercel.app/img/c/palette.webp"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://glowkit-website-ten.vercel.app/"},{"@type":"ListItem","position":2,"name":"Components","item":"https://glowkit-website-ten.vercel.app/components/"},{"@type":"ListItem","position":3,"name":"Micro-interactions","item":"https://glowkit-website-ten.vercel.app/components/micro-interactions/"},{"@type":"ListItem","position":4,"name":"Palette","item":"https://glowkit-website-ten.vercel.app/components/palette/"}]}</script>
 </head>
 <body>
@@ -55,21 +55,21 @@
 <figure class="shot"><img src="../../img/c/palette.webp" width="1200" height="630" alt="Palette, a glowkit micro-interaction component, rendered in the light theme" fetchpriority="high"><figcaption>Screenshot of the live demo. <a class="link" href="../../gallery/#palette">Open it in the gallery</a> to interact with it and change the theme.</figcaption></figure>
 <h2>Usage</h2>
 <p>Add glowkit next to eframe:</p>
-<pre><code class="language-bash">cargo add glowkit eframe</code></pre>
+<pre><code class="language-bash">cargo add eframe@0.37
+cargo add glowkit --git https://github.com/ahmedzulfi/glowkit</code></pre>
 <p>Then draw it inside any egui <code>Ui</code>:</p>
 <pre><code class="language-rust"><span class="k">use</span> glowkit::prelude::*;
 <span class="k">use</span> glowkit::effects::<span class="t">PaletteSwatches</span>;
 
 ui.<span class="f">add</span>(<span class="t">PaletteSwatches</span>::<span class="f">new</span>().<span class="f">colors</span>(<span class="n">4</span>).<span class="f">corner</span>(<span class="n">14.0</span>));</code></pre>
-<p>Prefer to own the code? The glowkit CLI copies this component's source into your project, shadcn-style:</p><pre><code class="language-bash">cargo install glowkit-cli
-glowkit add palette</code></pre>
+
 <h2>Equivalent to</h2><p>If you know this pattern from Bencho, Palette is the Rust version: an original egui implementation, not a port, that runs natively and in WebAssembly.</p><ul class="equiv"><li><b>Palette</b><span><a class="link" href="https://bencho.dev" rel="nofollow noopener">Bencho</a></span></li></ul>
 <h2>About Palette</h2>
 <p>Palette is one of 71 components in glowkit's Micro-interactions category. It lives in the <code>glowkit-effects</code> crate, enabled by the <code>effects</code> feature of <code>glowkit</code> (on by default). It reads its colors from the active glowkit theme, so it matches the rest of your app in light, dark or a custom brand theme, and every color, size and timing has a setter to override it.</p>
 <p class="muted">Small, physical details that make an app feel finished: liquid toggles, slide-to-confirm, swipe actions, reorderable lists, pull to refresh, emoji reactions, rolling counters, success checks, error shakes and notification badges, each tuned with springs.</p>
 </article>
 <aside>
-<div class="box"><h2>Install</h2><pre><code class="language-bash">cargo add glowkit</code></pre><ul><li><a href="https://docs.rs/glowkit">API docs on docs.rs</a></li><li><a href="https://github.com/ahmedzulfi/glowkit/tree/main/crates/glowkit-effects">glowkit-effects source</a></li></ul></div>
+<div class="box"><h2>Install</h2><pre><code class="language-bash">cargo add glowkit --git https://github.com/ahmedzulfi/glowkit</code></pre><ul><li><a href="https://github.com/ahmedzulfi/glowkit/tree/main/crates/glowkit-effects">glowkit-effects source</a></li></ul></div>
 <div class="box"><h2>Micro-interactions</h2><ul><li><a href="../../components/heat-word/">Heat Map</a></li><li><a href="../../components/ascii-wake/">ASCII Wake</a></li><li><a href="../../components/generate/">Generate</a></li><li><a href="../../components/escape/">Escape Button</a></li><li><a href="../../components/sound/">Now Playing</a></li><li><a href="../../components/step-player/">Step Player</a></li><li><a href="../../components/micro-interactions/">All 71 Micro-interactions components</a></li></ul></div>
 </aside>
 </div>
@@ -81,8 +81,8 @@ glowkit add palette</code></pre>
 <div class="cols4">
 <div><h2>glowkit</h2><ul>
 <li><a href="../../">Home</a></li><li><a href="../../gallery/">Live gallery</a></li><li><a href="../../components/">All components</a></li>
-<li><a href="../../benchmarks.html">Benchmarks</a></li><li><a href="https://docs.rs/glowkit">API docs (docs.rs)</a></li>
-<li><a href="https://crates.io/crates/glowkit">crates.io</a></li><li><a href="https://github.com/ahmedzulfi/glowkit">GitHub</a></li></ul></div>
+<li><a href="../../benchmarks.html">Benchmarks</a></li>
+<li><a href="https://github.com/ahmedzulfi/glowkit">GitHub</a></li></ul></div>
 <div><h2>Build</h2><ul>
 <li><a href="../../agents/">AI agent UIs</a></li><li><a href="../../dashboards/">Dashboards</a></li>
 <li><a href="../../games/">Game menus and HUDs</a></li><li><a href="../../motion/">Motion engine</a></li>

@@ -32,7 +32,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../../assets/site.css">
 <style>.k{color:#6d28d9}.s{color:#166534}.t{color:#9a3f07}.f{color:#1d4ed8}.c{color:#6b6b74}.n{color:#a8350a}@media (prefers-color-scheme:dark){.k{color:#c792ea}.s{color:#c3e88d}.t{color:#ffcb6b}.f{color:#82aaff}.c{color:#8a90a6}.n{color:#f78c6c}}</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"A desktop front-end for an AG-UI agent","description":"A native Rust AG-UI client for LangGraph, CrewAI, Mastra, Pydantic AI or ADK agents: streamed text, tool calls and human-in-the-loop approvals, built with egui.","url":"https://glowkit-website-ten.vercel.app/docs/recipes/ag-ui-desktop/","inLanguage":"en","dateModified":"2026-11-23","proficiencyLevel":"Intermediate","programmingLanguage":"Rust","isPartOf":{"@type":"WebSite","name":"glowkit","url":"https://glowkit-website-ten.vercel.app/"},"about":{"@type":"SoftwareSourceCode","name":"glowkit-stream","codeRepository":"https://github.com/ahmedzulfi/glowkit"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"A desktop front-end for an AG-UI agent","description":"A native Rust AG-UI client for LangGraph, CrewAI, Mastra, Pydantic AI or ADK agents: streamed text, tool calls and human-in-the-loop approvals, built with egui.","url":"https://glowkit-website-ten.vercel.app/docs/recipes/ag-ui-desktop/","inLanguage":"en","dateModified":"2026-12-30","proficiencyLevel":"Intermediate","programmingLanguage":"Rust","isPartOf":{"@type":"WebSite","name":"glowkit","url":"https://glowkit-website-ten.vercel.app/"},"about":{"@type":"SoftwareSourceCode","name":"glowkit-stream","codeRepository":"https://github.com/ahmedzulfi/glowkit"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://glowkit-website-ten.vercel.app/"},{"@type":"ListItem","position":2,"name":"Recipes","item":"https://glowkit-website-ten.vercel.app/docs/recipes/"},{"@type":"ListItem","position":3,"name":"AG-UI desktop client","item":"https://glowkit-website-ten.vercel.app/docs/recipes/ag-ui-desktop/"}]}</script>
 </head>
 <body>
@@ -52,8 +52,8 @@
 <p><strong>What you get:</strong> a native desktop app for any agent that speaks <a href="https://docs.ag-ui.com">AG-UI</a>: LangGraph, CrewAI, Mastra, Pydantic AI, Google ADK, LlamaIndex and others ship AG-UI endpoints. Streamed text and reasoning, steps, tool calls with live arguments and results, and human-in-the-loop approvals: when a run pauses with an interrupt, an approval card appears, and the user&#x27;s answer resumes the run. State snapshots and deltas, activities, sub-agents and custom events are kept on the session for your own panels.</p>
 <h2 id="cargo-toml">Cargo.toml</h2>
 <pre><code class="language-toml">[dependencies]
-glowkit = { version = &quot;0.1&quot;, features = [&quot;ai&quot;] }
-glowkit-stream = { version = &quot;0.1&quot;, features = [&quot;egui&quot;, &quot;http&quot;] }   # http enables ag-ui
+glowkit = { git = &quot;https://github.com/ahmedzulfi/glowkit&quot;, features = [&quot;ai&quot;] }
+glowkit-stream = { git = &quot;https://github.com/ahmedzulfi/glowkit&quot;, features = [&quot;egui&quot;, &quot;http&quot;] }   # http enables ag-ui
 eframe = &quot;0.37&quot;
 reqwest = &quot;0.13&quot;
 serde_json = &quot;1&quot;
@@ -137,8 +137,8 @@ cargo run -p glowkit-example-agent-ag-ui -- http://localhost:8000/agent</code></
 <div class="cols4">
 <div><h2>glowkit</h2><ul>
 <li><a href="../../../">Home</a></li><li><a href="../../../gallery/">Live gallery</a></li><li><a href="../../../components/">All components</a></li>
-<li><a href="../../../benchmarks.html">Benchmarks</a></li><li><a href="https://docs.rs/glowkit">API docs (docs.rs)</a></li>
-<li><a href="https://crates.io/crates/glowkit">crates.io</a></li><li><a href="https://github.com/ahmedzulfi/glowkit">GitHub</a></li></ul></div>
+<li><a href="../../../benchmarks.html">Benchmarks</a></li>
+<li><a href="https://github.com/ahmedzulfi/glowkit">GitHub</a></li></ul></div>
 <div><h2>Build</h2><ul>
 <li><a href="../../../agents/">AI agent UIs</a></li><li><a href="../../../dashboards/">Dashboards</a></li>
 <li><a href="../../../games/">Game menus and HUDs</a></li><li><a href="../../../motion/">Motion engine</a></li>

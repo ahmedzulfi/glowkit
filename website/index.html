@@ -28,7 +28,7 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://glowkit-website-ten.vercel.app/#website","name":"glowkit","url":"https://glowkit-website-ten.vercel.app/","description":"Premium animated UI for Rust apps: 680+ egui components for AI agent UIs, dashboards, games and dev tools. Native on Windows, macOS, Linux and WebAssembly.","inLanguage":"en"},{"@type":"SoftwareApplication","@id":"https://glowkit-website-ten.vercel.app/#app","name":"glowkit","url":"https://glowkit-website-ten.vercel.app/","description":"An animated UI component library for Rust apps built on egui: 680+ components for AI agent interfaces, dashboards, game UI, 3D and motion.","applicationCategory":"DeveloperApplication","applicationSubCategory":"UI component library","operatingSystem":"Windows, macOS, Linux, Web (WebAssembly)","softwareVersion":"0.1.0","image":"https://glowkit-website-ten.vercel.app/og.png","license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://crates.io/crates/glowkit","softwareHelp":"https://docs.rs/glowkit","sameAs":["https://github.com/ahmedzulfi/glowkit","https://crates.io/crates/glowkit"]},{"@type":"SoftwareSourceCode","@id":"https://glowkit-website-ten.vercel.app/#code","name":"glowkit","codeRepository":"https://github.com/ahmedzulfi/glowkit","programmingLanguage":{"@type":"ComputerLanguage","name":"Rust"},"runtimePlatform":"egui 0.37","license":["https://opensource.org/licenses/MIT","https://opensource.org/licenses/Apache-2.0"],"targetProduct":{"@id":"https://glowkit-website-ten.vercel.app/#app"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://glowkit-website-ten.vercel.app/#website","name":"glowkit","url":"https://glowkit-website-ten.vercel.app/","description":"Premium animated UI for Rust apps: 680+ egui components for AI agent UIs, dashboards, games and dev tools. Native on Windows, macOS, Linux and WebAssembly.","inLanguage":"en"},{"@type":"SoftwareApplication","@id":"https://glowkit-website-ten.vercel.app/#app","name":"glowkit","url":"https://glowkit-website-ten.vercel.app/","description":"An animated UI component library for Rust apps built on egui: 680+ components for AI agent interfaces, dashboards, game UI, 3D and motion.","applicationCategory":"DeveloperApplication","applicationSubCategory":"UI component library","operatingSystem":"Windows, macOS, Linux, Web (WebAssembly)","softwareVersion":"0.1.0","image":"https://glowkit-website-ten.vercel.app/og.png","license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://github.com/ahmedzulfi/glowkit","softwareHelp":"https://github.com/ahmedzulfi/glowkit","sameAs":["https://github.com/ahmedzulfi/glowkit"]},{"@type":"SoftwareSourceCode","@id":"https://glowkit-website-ten.vercel.app/#code","name":"glowkit","codeRepository":"https://github.com/ahmedzulfi/glowkit","programmingLanguage":{"@type":"ComputerLanguage","name":"Rust"},"runtimePlatform":"egui 0.37","license":["https://opensource.org/licenses/MIT","https://opensource.org/licenses/Apache-2.0"],"targetProduct":{"@id":"https://glowkit-website-ten.vercel.app/#app"}}]}</script>
 <!-- /gen:head -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -190,7 +190,7 @@
       <div class="badges"><span>Windows</span><span>macOS</span><span>Linux</span><span>WebAssembly</span></div>
       <div class="ctas">
         <a class="btn primary" href="gallery/">Browse components</a>
-        <button class="btn" id="copy-install" type="button">$ cargo add glowkit</button>
+        <button class="btn" id="copy-install" type="button">Copy install command</button>
       </div>
       <p class="meta"><span id="pill-count"><!-- gen:count -->
 683 components across 21 categories
@@ -272,7 +272,7 @@
           <li>Dual-licensed MIT / Apache-2.0</li>
         </ul>
       </div>
-<pre><span class="c">// Cargo.toml: glowkit = "0.1", eframe = "0.37"</span>
+<pre><span class="c">// Cargo.toml: glowkit = { git = "https://github.com/ahmedzulfi/glowkit" }, eframe = "0.37"</span>
 <span class="k">use</span> glowkit::prelude::*;
 <span class="k">use</span> glowkit::{backgrounds::<span class="t">Aurora</span>, effects::<span class="t">ShimmerButton</span>, text::<span class="t">ShinyText</span>};
 
@@ -318,8 +318,8 @@
 <div class="cols4">
 <div><h2>glowkit</h2><ul>
 <li><a href="">Home</a></li><li><a href="gallery/">Live gallery</a></li><li><a href="components/">All components</a></li>
-<li><a href="benchmarks.html">Benchmarks</a></li><li><a href="https://docs.rs/glowkit">API docs (docs.rs)</a></li>
-<li><a href="https://crates.io/crates/glowkit">crates.io</a></li><li><a href="https://github.com/ahmedzulfi/glowkit">GitHub</a></li></ul></div>
+<li><a href="benchmarks.html">Benchmarks</a></li>
+<li><a href="https://github.com/ahmedzulfi/glowkit">GitHub</a></li></ul></div>
 <div><h2>Build</h2><ul>
 <li><a href="agents/">AI agent UIs</a></li><li><a href="dashboards/">Dashboards</a></li>
 <li><a href="games/">Game menus and HUDs</a></li><li><a href="motion/">Motion engine</a></li>
@@ -334,9 +334,9 @@
   <script>
     document.getElementById("copy-install").addEventListener("click", (e) => {
       const b = e.currentTarget;
-      Promise.resolve(navigator.clipboard?.writeText("cargo add glowkit")).catch(() => {});
+      Promise.resolve(navigator.clipboard?.writeText("cargo add glowkit --git https://github.com/ahmedzulfi/glowkit")).catch(() => {});
       b.textContent = "Copied to clipboard";
-      setTimeout(() => (b.textContent = "$ cargo add glowkit"), 1400);
+      setTimeout(() => (b.textContent = "Copy install command"), 1400);
     });
     document.querySelectorAll(".feature").forEach((el) => el.addEventListener("pointermove", (e) => {
       const r = el.getBoundingClientRect();

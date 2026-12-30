@@ -32,7 +32,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/site.css">
 <style>.k{color:#6d28d9}.s{color:#166534}.t{color:#9a3f07}.f{color:#1d4ed8}.c{color:#6b6b74}.n{color:#a8350a}@media (prefers-color-scheme:dark){.k{color:#c792ea}.s{color:#c3e88d}.t{color:#ffcb6b}.f{color:#82aaff}.c{color:#8a90a6}.n{color:#f78c6c}}</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Prompt Input (glowkit)","description":"An auto-growing composer with attachment chips, model pill, character count, mic, and a send button that becomes stop while generating.","url":"https://glowkit-website-ten.vercel.app/components/ai-prompt-input/","codeRepository":"https://github.com/ahmedzulfi/glowkit","programmingLanguage":{"@type":"ComputerLanguage","name":"Rust"},"runtimePlatform":"egui 0.37 (Windows, macOS, Linux, WebAssembly)","codeSampleType":"code snippet","text":"use glowkit::prelude::*;\nuse glowkit::ai::{PromptInput, ModelSelector, Attachment};\n\nlet out = PromptInput::new(&mut text)\n    .attachments(&mut files)\n    .generating(busy)\n    .max_chars(4000)\n    .show(ui, |ui| { ui.add(ModelSelector::new(&models, &mut m).ghost(true)); });\nif let Some(prompt) = out.submitted { send(prompt); }\nif out.stop { cancel(); }","license":"https://spdx.org/licenses/MIT.html","keywords":"Prompt Input, AI, Rust, egui, animated UI, Prompt Input, Prompt Input, AI Input, Composer","isPartOf":{"@type":"SoftwareSourceCode","name":"glowkit","codeRepository":"https://github.com/ahmedzulfi/glowkit"},"dateModified":"2026-11-23","image":"https://glowkit-website-ten.vercel.app/img/c/ai-prompt-input.webp"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Prompt Input (glowkit)","description":"An auto-growing composer with attachment chips, model pill, character count, mic, and a send button that becomes stop while generating.","url":"https://glowkit-website-ten.vercel.app/components/ai-prompt-input/","codeRepository":"https://github.com/ahmedzulfi/glowkit","programmingLanguage":{"@type":"ComputerLanguage","name":"Rust"},"runtimePlatform":"egui 0.37 (Windows, macOS, Linux, WebAssembly)","codeSampleType":"code snippet","text":"use glowkit::prelude::*;\nuse glowkit::ai::{PromptInput, ModelSelector, Attachment};\n\nlet out = PromptInput::new(&mut text)\n    .attachments(&mut files)\n    .generating(busy)\n    .max_chars(4000)\n    .show(ui, |ui| { ui.add(ModelSelector::new(&models, &mut m).ghost(true)); });\nif let Some(prompt) = out.submitted { send(prompt); }\nif out.stop { cancel(); }","license":"https://spdx.org/licenses/MIT.html","keywords":"Prompt Input, AI, Rust, egui, animated UI, Prompt Input, Prompt Input, AI Input, Composer","isPartOf":{"@type":"SoftwareSourceCode","name":"glowkit","codeRepository":"https://github.com/ahmedzulfi/glowkit"},"dateModified":"2026-12-30","image":"https://glowkit-website-ten.vercel.app/img/c/ai-prompt-input.webp"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://glowkit-website-ten.vercel.app/"},{"@type":"ListItem","position":2,"name":"Components","item":"https://glowkit-website-ten.vercel.app/components/"},{"@type":"ListItem","position":3,"name":"AI","item":"https://glowkit-website-ten.vercel.app/components/ai/"},{"@type":"ListItem","position":4,"name":"Prompt Input","item":"https://glowkit-website-ten.vercel.app/components/ai-prompt-input/"}]}</script>
 </head>
 <body>
@@ -55,7 +55,8 @@
 <figure class="shot"><img src="../../img/c/ai-prompt-input.webp" width="1200" height="630" alt="Prompt Input, a glowkit AI component, rendered in the light theme" fetchpriority="high"><figcaption>Screenshot of the live demo. <a class="link" href="../../gallery/#ai-prompt-input">Open it in the gallery</a> to interact with it and change the theme.</figcaption></figure>
 <h2>Usage</h2>
 <p>Add glowkit next to eframe:</p>
-<pre><code class="language-bash">cargo add glowkit eframe</code></pre>
+<pre><code class="language-bash">cargo add eframe@0.37
+cargo add glowkit --git https://github.com/ahmedzulfi/glowkit</code></pre>
 <p>Then draw it inside any egui <code>Ui</code>:</p>
 <pre><code class="language-rust"><span class="k">use</span> glowkit::prelude::*;
 <span class="k">use</span> glowkit::ai::{<span class="t">PromptInput</span>, <span class="t">ModelSelector</span>, <span class="t">Attachment</span>};
@@ -67,15 +68,14 @@
     .<span class="f">show</span>(ui, |ui| { ui.<span class="f">add</span>(<span class="t">ModelSelector</span>::<span class="f">new</span>(&amp;models, &amp;<span class="k">mut</span> m).<span class="f">ghost</span>(<span class="k">true</span>)); });
 <span class="k">if</span> <span class="k">let</span> <span class="t">Some</span>(prompt) = out.submitted { <span class="f">send</span>(prompt); }
 <span class="k">if</span> out.stop { <span class="f">cancel</span>(); }</code></pre>
-<p>Prefer to own the code? The glowkit CLI copies this component's source into your project, shadcn-style:</p><pre><code class="language-bash">cargo install glowkit-cli
-glowkit add ai-prompt-input</code></pre>
+
 <h2>Equivalent to</h2><p>If you know this pattern from Vercel AI Elements, prompt-kit, Kokonut UI, assistant-ui, shadcn-chatbot-kit and simple-ai, Prompt Input is the Rust version: an original egui implementation, not a port, that runs natively and in WebAssembly.</p><ul class="equiv"><li><b>Prompt Input</b><span><a class="link" href="https://ai-sdk.dev/elements" rel="nofollow noopener">Vercel AI Elements</a></span></li><li><b>Prompt Input</b><span><a class="link" href="https://www.prompt-kit.com" rel="nofollow noopener">prompt-kit</a></span></li><li><b>AI Input</b><span>Kokonut UI</span></li><li><b>Composer</b><span>assistant-ui</span></li><li><b>Message Input</b><span>shadcn-chatbot-kit</span></li><li><b>Chat Input</b><span>simple-ai</span></li><li><b>File Upload</b><span><a class="link" href="https://www.prompt-kit.com" rel="nofollow noopener">prompt-kit</a></span></li></ul>
 <h2>About Prompt Input</h2>
 <p>Prompt Input is one of 85 components in glowkit's AI category. It lives in the <code>glowkit-ai</code> crate, enabled by the <code>ai</code> feature of <code>glowkit</code> (on by default). It reads its colors from the active glowkit theme, so it matches the rest of your app in light, dark or a custom brand theme, and every color, size and timing has a setter to override it.</p>
 <p class="muted">Everything an AI app needs on screen: streaming Markdown chat, prompt inputs with attachments, reasoning and chain-of-thought panels, tool calls with live arguments, approvals, diff review, traces, agent trees, run monitors, cost and context meters, voice orbs and MCP server managers. Pair them with glowkit-stream to drive them from a real AG-UI, Vercel AI SDK, ACP, rig or OpenAI-compatible stream.</p>
 </article>
 <aside>
-<div class="box"><h2>Install</h2><pre><code class="language-bash">cargo add glowkit</code></pre><ul><li><a href="https://docs.rs/glowkit">API docs on docs.rs</a></li><li><a href="https://github.com/ahmedzulfi/glowkit/tree/main/crates/glowkit-ai">glowkit-ai source</a></li></ul></div>
+<div class="box"><h2>Install</h2><pre><code class="language-bash">cargo add glowkit --git https://github.com/ahmedzulfi/glowkit</code></pre><ul><li><a href="https://github.com/ahmedzulfi/glowkit/tree/main/crates/glowkit-ai">glowkit-ai source</a></li></ul></div>
 <div class="box"><h2>AI</h2><ul><li><a href="../../components/ai-suggestions/">Suggestions</a></li><li><a href="../../components/ai-chat/">AI Chat</a></li><li><a href="../../components/ai-chat-message/">Chat Message</a></li><li><a href="../../components/ai-markdown/">Markdown</a></li><li><a href="../../components/ai-model-selector/">Model Selector &amp; Checkpoint</a></li><li><a href="../../components/ai-conversation/">Conversation</a></li><li><a href="../../components/ai/">All 85 AI components</a></li></ul></div>
 </aside>
 </div>
@@ -87,8 +87,8 @@ glowkit add ai-prompt-input</code></pre>
 <div class="cols4">
 <div><h2>glowkit</h2><ul>
 <li><a href="../../">Home</a></li><li><a href="../../gallery/">Live gallery</a></li><li><a href="../../components/">All components</a></li>
-<li><a href="../../benchmarks.html">Benchmarks</a></li><li><a href="https://docs.rs/glowkit">API docs (docs.rs)</a></li>
-<li><a href="https://crates.io/crates/glowkit">crates.io</a></li><li><a href="https://github.com/ahmedzulfi/glowkit">GitHub</a></li></ul></div>
+<li><a href="../../benchmarks.html">Benchmarks</a></li>
+<li><a href="https://github.com/ahmedzulfi/glowkit">GitHub</a></li></ul></div>
 <div><h2>Build</h2><ul>
 <li><a href="../../agents/">AI agent UIs</a></li><li><a href="../../dashboards/">Dashboards</a></li>
 <li><a href="../../games/">Game menus and HUDs</a></li><li><a href="../../motion/">Motion engine</a></li>

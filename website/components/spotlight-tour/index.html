@@ -32,7 +32,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/site.css">
 <style>.k{color:#6d28d9}.s{color:#166534}.t{color:#9a3f07}.f{color:#1d4ed8}.c{color:#6b6b74}.n{color:#a8350a}@media (prefers-color-scheme:dark){.k{color:#c792ea}.s{color:#c3e88d}.t{color:#ffcb6b}.f{color:#82aaff}.c{color:#8a90a6}.n{color:#f78c6c}}</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Spotlight Tour (glowkit)","description":"A guided onboarding tour: the page dims except a glowing cut-out that glides between targets, with a step card, progress dots and Back / Next.","url":"https://glowkit-website-ten.vercel.app/components/spotlight-tour/","codeRepository":"https://github.com/ahmedzulfi/glowkit","programmingLanguage":{"@type":"ComputerLanguage","name":"Rust"},"runtimePlatform":"egui 0.37 (Windows, macOS, Linux, WebAssembly)","codeSampleType":"code snippet","text":"use glowkit::prelude::*;\nuse glowkit::components::{SpotlightTour, TourStep, Placement};\n\nSpotlightTour::new(&mut step, vec![\n    TourStep::new(search.rect, \"Quick search\", \"Find any file or command with Ctrl+K.\"),\n    TourStep::new(new_btn.rect, \"Create a project\", \"Start from a template or a blank canvas.\"),\n    TourStep::new(avatar.rect, \"Your account\", \"Manage your profile and billing here.\").placement(Placement::Left),\n]).show(ui);","license":"https://spdx.org/licenses/MIT.html","keywords":"Spotlight Tour, Overlays & Feedback, Rust, egui, animated UI, Tour, Tour / Coachmark, Tour, React Joyride","isPartOf":{"@type":"SoftwareSourceCode","name":"glowkit","codeRepository":"https://github.com/ahmedzulfi/glowkit"},"dateModified":"2026-11-23","image":"https://glowkit-website-ten.vercel.app/img/c/spotlight-tour.webp"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Spotlight Tour (glowkit)","description":"A guided onboarding tour: the page dims except a glowing cut-out that glides between targets, with a step card, progress dots and Back / Next.","url":"https://glowkit-website-ten.vercel.app/components/spotlight-tour/","codeRepository":"https://github.com/ahmedzulfi/glowkit","programmingLanguage":{"@type":"ComputerLanguage","name":"Rust"},"runtimePlatform":"egui 0.37 (Windows, macOS, Linux, WebAssembly)","codeSampleType":"code snippet","text":"use glowkit::prelude::*;\nuse glowkit::components::{SpotlightTour, TourStep, Placement};\n\nSpotlightTour::new(&mut step, vec![\n    TourStep::new(search.rect, \"Quick search\", \"Find any file or command with Ctrl+K.\"),\n    TourStep::new(new_btn.rect, \"Create a project\", \"Start from a template or a blank canvas.\"),\n    TourStep::new(avatar.rect, \"Your account\", \"Manage your profile and billing here.\").placement(Placement::Left),\n]).show(ui);","license":"https://spdx.org/licenses/MIT.html","keywords":"Spotlight Tour, Overlays & Feedback, Rust, egui, animated UI, Tour, Tour / Coachmark, Tour, React Joyride","isPartOf":{"@type":"SoftwareSourceCode","name":"glowkit","codeRepository":"https://github.com/ahmedzulfi/glowkit"},"dateModified":"2026-12-30","image":"https://glowkit-website-ten.vercel.app/img/c/spotlight-tour.webp"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://glowkit-website-ten.vercel.app/"},{"@type":"ListItem","position":2,"name":"Components","item":"https://glowkit-website-ten.vercel.app/components/"},{"@type":"ListItem","position":3,"name":"Overlays & Feedback","item":"https://glowkit-website-ten.vercel.app/components/overlays-feedback/"},{"@type":"ListItem","position":4,"name":"Spotlight Tour","item":"https://glowkit-website-ten.vercel.app/components/spotlight-tour/"}]}</script>
 </head>
 <body>
@@ -55,7 +55,8 @@
 <figure class="shot"><img src="../../img/c/spotlight-tour.webp" width="1200" height="630" alt="Spotlight Tour, a glowkit overlay component, rendered in the light theme" fetchpriority="high"><figcaption>Screenshot of the live demo. <a class="link" href="../../gallery/#spotlight-tour">Open it in the gallery</a> to interact with it and change the theme.</figcaption></figure>
 <h2>Usage</h2>
 <p>Add glowkit next to eframe:</p>
-<pre><code class="language-bash">cargo add glowkit eframe</code></pre>
+<pre><code class="language-bash">cargo add eframe@0.37
+cargo add glowkit --git https://github.com/ahmedzulfi/glowkit</code></pre>
 <p>Then draw it inside any egui <code>Ui</code>:</p>
 <pre><code class="language-rust"><span class="k">use</span> glowkit::prelude::*;
 <span class="k">use</span> glowkit::components::{<span class="t">SpotlightTour</span>, <span class="t">TourStep</span>, <span class="t">Placement</span>};
@@ -65,15 +66,14 @@
     <span class="t">TourStep</span>::<span class="f">new</span>(new_btn.rect, <span class="s">&quot;Create a project&quot;</span>, <span class="s">&quot;Start from a template or a blank canvas.&quot;</span>),
     <span class="t">TourStep</span>::<span class="f">new</span>(avatar.rect, <span class="s">&quot;Your account&quot;</span>, <span class="s">&quot;Manage your profile and billing here.&quot;</span>).<span class="f">placement</span>(<span class="t">Placement</span>::<span class="t">Left</span>),
 ]).<span class="f">show</span>(ui);</code></pre>
-<p>Prefer to own the code? The glowkit CLI copies this component's source into your project, shadcn-style:</p><pre><code class="language-bash">cargo install glowkit-cli
-glowkit add spotlight-tour</code></pre>
+
 <h2>Equivalent to</h2><p>If you know this pattern from Origin UI, Kibo UI and Shepherd.js, Spotlight Tour is the Rust version: an original egui implementation, not a port, that runs natively and in WebAssembly.</p><ul class="equiv"><li><b>Tour</b><span>Origin UI</span></li><li><b>Tour / Coachmark</b><span>Kibo UI</span></li><li><b>Tour</b><span>Shepherd.js</span></li><li><b>React Joyride</b></li></ul>
 <h2>About Spotlight Tour</h2>
 <p>Spotlight Tour is one of 17 components in glowkit's Overlays &amp; Feedback category. It lives in the <code>glowkit-components</code> crate, enabled by the <code>components</code> feature of <code>glowkit</code> (on by default). It reads its colors from the active glowkit theme, so it matches the rest of your app in light, dark or a custom brand theme, and every color, size and timing has a setter to override it.</p>
 <p class="muted">Overlays that open and close with springs: toasts, alert dialogs, morphing modals, dynamic-island notifications, guided tours, banners, undo bars, confirm sheets and feedback widgets.</p>
 </article>
 <aside>
-<div class="box"><h2>Install</h2><pre><code class="language-bash">cargo add glowkit</code></pre><ul><li><a href="https://docs.rs/glowkit">API docs on docs.rs</a></li><li><a href="https://github.com/ahmedzulfi/glowkit/tree/main/crates/glowkit-components">glowkit-components source</a></li></ul></div>
+<div class="box"><h2>Install</h2><pre><code class="language-bash">cargo add glowkit --git https://github.com/ahmedzulfi/glowkit</code></pre><ul><li><a href="https://github.com/ahmedzulfi/glowkit/tree/main/crates/glowkit-components">glowkit-components source</a></li></ul></div>
 <div class="box"><h2>Overlays &amp; Feedback</h2><ul><li><a href="../../components/toast/">Toast (Sonner)</a></li><li><a href="../../components/coach-tip/">Coach Tip</a></li><li><a href="../../components/sticky-banner/">Sticky Banner</a></li><li><a href="../../components/undo-bar/">Undo Bar</a></li><li><a href="../../components/morphing-island/">Dynamic Island</a></li><li><a href="../../components/top-banner/">Top Banner</a></li><li><a href="../../components/overlays-feedback/">All 17 Overlays &amp; Feedback components</a></li></ul></div>
 </aside>
 </div>
@@ -85,8 +85,8 @@ glowkit add spotlight-tour</code></pre>
 <div class="cols4">
 <div><h2>glowkit</h2><ul>
 <li><a href="../../">Home</a></li><li><a href="../../gallery/">Live gallery</a></li><li><a href="../../components/">All components</a></li>
-<li><a href="../../benchmarks.html">Benchmarks</a></li><li><a href="https://docs.rs/glowkit">API docs (docs.rs)</a></li>
-<li><a href="https://crates.io/crates/glowkit">crates.io</a></li><li><a href="https://github.com/ahmedzulfi/glowkit">GitHub</a></li></ul></div>
+<li><a href="../../benchmarks.html">Benchmarks</a></li>
+<li><a href="https://github.com/ahmedzulfi/glowkit">GitHub</a></li></ul></div>
 <div><h2>Build</h2><ul>
 <li><a href="../../agents/">AI agent UIs</a></li><li><a href="../../dashboards/">Dashboards</a></li>
 <li><a href="../../games/">Game menus and HUDs</a></li><li><a href="../../motion/">Motion engine</a></li>

@@ -32,7 +32,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/site.css">
 <style>.k{color:#6d28d9}.s{color:#166534}.t{color:#9a3f07}.f{color:#1d4ed8}.c{color:#6b6b74}.n{color:#a8350a}@media (prefers-color-scheme:dark){.k{color:#c792ea}.s{color:#c3e88d}.t{color:#ffcb6b}.f{color:#82aaff}.c{color:#8a90a6}.n{color:#f78c6c}}</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Solar System (glowkit)","description":"A glowing sun with planets lit from the sun (real day and night sides) on orbit rings, a ringed giant and an orbiting moon. Drag to orbit, hover planets for names.","url":"https://glowkit-website-ten.vercel.app/components/solar-system/","codeRepository":"https://github.com/ahmedzulfi/glowkit","programmingLanguage":{"@type":"ComputerLanguage","name":"Rust"},"runtimePlatform":"egui 0.37 (Windows, macOS, Linux, WebAssembly)","codeSampleType":"code snippet","text":"use glowkit::prelude::*;\nuse glowkit::three_d::{SolarSystem, Planet};\n\nui.add(SolarSystem::new(Planet::samples()).labels(true).height(380.0));","license":"https://spdx.org/licenses/MIT.html","keywords":"Solar System, 3D, Rust, egui, animated UI, Solar system, planets hero","isPartOf":{"@type":"SoftwareSourceCode","name":"glowkit","codeRepository":"https://github.com/ahmedzulfi/glowkit"},"dateModified":"2026-11-23","image":"https://glowkit-website-ten.vercel.app/img/c/solar-system.webp"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Solar System (glowkit)","description":"A glowing sun with planets lit from the sun (real day and night sides) on orbit rings, a ringed giant and an orbiting moon. Drag to orbit, hover planets for names.","url":"https://glowkit-website-ten.vercel.app/components/solar-system/","codeRepository":"https://github.com/ahmedzulfi/glowkit","programmingLanguage":{"@type":"ComputerLanguage","name":"Rust"},"runtimePlatform":"egui 0.37 (Windows, macOS, Linux, WebAssembly)","codeSampleType":"code snippet","text":"use glowkit::prelude::*;\nuse glowkit::three_d::{SolarSystem, Planet};\n\nui.add(SolarSystem::new(Planet::samples()).labels(true).height(380.0));","license":"https://spdx.org/licenses/MIT.html","keywords":"Solar System, 3D, Rust, egui, animated UI, Solar system, planets hero","isPartOf":{"@type":"SoftwareSourceCode","name":"glowkit","codeRepository":"https://github.com/ahmedzulfi/glowkit"},"dateModified":"2026-12-30","image":"https://glowkit-website-ten.vercel.app/img/c/solar-system.webp"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://glowkit-website-ten.vercel.app/"},{"@type":"ListItem","position":2,"name":"Components","item":"https://glowkit-website-ten.vercel.app/components/"},{"@type":"ListItem","position":3,"name":"3D","item":"https://glowkit-website-ten.vercel.app/components/3d/"},{"@type":"ListItem","position":4,"name":"Solar System","item":"https://glowkit-website-ten.vercel.app/components/solar-system/"}]}</script>
 </head>
 <body>
@@ -55,21 +55,21 @@
 <figure class="shot"><img src="../../img/c/solar-system.webp" width="1200" height="630" alt="Solar System, a glowkit 3D component, rendered in the light theme" fetchpriority="high"><figcaption>Screenshot of the live demo. <a class="link" href="../../gallery/#solar-system">Open it in the gallery</a> to interact with it and change the theme.</figcaption></figure>
 <h2>Usage</h2>
 <p>Add glowkit next to eframe:</p>
-<pre><code class="language-bash">cargo add glowkit eframe</code></pre>
+<pre><code class="language-bash">cargo add eframe@0.37
+cargo add glowkit --git https://github.com/ahmedzulfi/glowkit</code></pre>
 <p>Then draw it inside any egui <code>Ui</code>:</p>
 <pre><code class="language-rust"><span class="k">use</span> glowkit::prelude::*;
 <span class="k">use</span> glowkit::three_d::{<span class="t">SolarSystem</span>, <span class="t">Planet</span>};
 
 ui.<span class="f">add</span>(<span class="t">SolarSystem</span>::<span class="f">new</span>(<span class="t">Planet</span>::<span class="f">samples</span>()).<span class="f">labels</span>(<span class="k">true</span>).<span class="f">height</span>(<span class="n">380.0</span>));</code></pre>
-<p>Prefer to own the code? The glowkit CLI copies this component's source into your project, shadcn-style:</p><pre><code class="language-bash">cargo install glowkit-cli
-glowkit add solar-system</code></pre>
+
 <h2>Equivalent to</h2><p>If you know this pattern from three.js and Spline, Solar System is the Rust version: an original egui implementation, not a port, that runs natively and in WebAssembly.</p><ul class="equiv"><li><b>Solar system</b><span>three.js</span></li><li><b>planets hero</b><span>Spline</span></li></ul>
 <h2>About Solar System</h2>
 <p>Solar System is one of 34 components in glowkit's 3D category. It lives in the <code>glowkit-3d</code> crate, enabled by the <code>three-d</code> feature of <code>glowkit</code> (on by default). It reads its colors from the active glowkit theme, so it matches the rest of your app in light, dark or a custom brand theme, and every color, size and timing has a setter to override it.</p>
 <p class="muted">A software 3D renderer that draws lit, depth-sorted meshes straight into egui: model viewers with orbit controls, globes, particle clouds that morph between shapes, terrains, voxel text, 3D charts and carousels. No wgpu boilerplate, and it runs in WebAssembly too.</p>
 </article>
 <aside>
-<div class="box"><h2>Install</h2><pre><code class="language-bash">cargo add glowkit</code></pre><ul><li><a href="https://docs.rs/glowkit">API docs on docs.rs</a></li><li><a href="https://github.com/ahmedzulfi/glowkit/tree/main/crates/glowkit-3d">glowkit-3d source</a></li></ul></div>
+<div class="box"><h2>Install</h2><pre><code class="language-bash">cargo add glowkit --git https://github.com/ahmedzulfi/glowkit</code></pre><ul><li><a href="https://github.com/ahmedzulfi/glowkit/tree/main/crates/glowkit-3d">glowkit-3d source</a></li></ul></div>
 <div class="box"><h2>3D</h2><ul><li><a href="../../components/particle-morph/">Particle Morph</a></li><li><a href="../../components/puzzle-cube/">Puzzle Cube</a></li><li><a href="../../components/galaxy-3d/">Galaxy</a></li><li><a href="../../components/wave-terrain/">Wave Terrain</a></li><li><a href="../../components/globe-3d/">Globe 3D</a></li><li><a href="../../components/model-viewer/">Model Viewer</a></li><li><a href="../../components/3d/">All 34 3D components</a></li></ul></div>
 </aside>
 </div>
@@ -81,8 +81,8 @@ glowkit add solar-system</code></pre>
 <div class="cols4">
 <div><h2>glowkit</h2><ul>
 <li><a href="../../">Home</a></li><li><a href="../../gallery/">Live gallery</a></li><li><a href="../../components/">All components</a></li>
-<li><a href="../../benchmarks.html">Benchmarks</a></li><li><a href="https://docs.rs/glowkit">API docs (docs.rs)</a></li>
-<li><a href="https://crates.io/crates/glowkit">crates.io</a></li><li><a href="https://github.com/ahmedzulfi/glowkit">GitHub</a></li></ul></div>
+<li><a href="../../benchmarks.html">Benchmarks</a></li>
+<li><a href="https://github.com/ahmedzulfi/glowkit">GitHub</a></li></ul></div>
 <div><h2>Build</h2><ul>
 <li><a href="../../agents/">AI agent UIs</a></li><li><a href="../../dashboards/">Dashboards</a></li>
 <li><a href="../../games/">Game menus and HUDs</a></li><li><a href="../../motion/">Motion engine</a></li>

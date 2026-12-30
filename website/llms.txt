@@ -2,7 +2,7 @@
 
 > Premium animated UI for Rust apps. glowkit is an open-source Rust UI library of 680+ animated components built on egui 0.37: AI agent interfaces, dashboards and charts, game menus and HUDs, node editors, 3D, text effects, backgrounds, micro-interactions and full app templates. It runs natively on Windows, macOS and Linux and in the browser through WebAssembly. 100% Rust; no Electron, no webview. Dual-licensed MIT or Apache-2.0.
 
-Install with `cargo add glowkit` (all component crates are default features of the `glowkit` umbrella crate). Components are egui widgets: `ui.add(ShinyText::new("Hi"))`. `use glowkit::prelude::*;` brings in Theme, Easing, Spring and Trigger. Install a theme once with `Theme::dark().install(ctx)` (presets: dark, light, ocean, ember, matrix).
+Install with `cargo add glowkit --git https://github.com/ahmedzulfi/glowkit` (all component crates are default features of the `glowkit` umbrella crate). Components are egui widgets: `ui.add(ShinyText::new("Hi"))`. `use glowkit::prelude::*;` brings in Theme, Easing, Spring and Trigger. Install a theme once with `Theme::dark().install(ctx)` (presets: dark, light, ocean, ember, matrix).
 
 ## Key pages
 
@@ -31,11 +31,9 @@ Install with `cargo add glowkit` (all component crates are default features of t
 - `glowkit-core`: theme tokens, easings, springs, clocks, gradients, glows, noise, per-glyph text.
 - `glowkit-text` (feature `text`), `glowkit-backgrounds` (`backgrounds`), `glowkit-effects` (`effects`), `glowkit-components` (`components`), `glowkit-charts` (`charts`), `glowkit-ai` (`ai`), `glowkit-blocks` (`blocks`), `glowkit-motion` (`motion`), `glowkit-3d` (`three-d`, a software 3D renderer), `glowkit-canvas` (`canvas`), `glowkit-templates` (`templates`), `glowkit-interactions` (`interactions`), `glowkit-agents` (`agents`).
 - `glowkit-stream` (`stream`): drives the AI components from real agent streams: AG-UI, Vercel AI SDK, ACP, rig and async-openai adapters; `Session` and `AgentThread`.
-- `glowkit-mcp`: an MCP server for coding agents with component search, exact `use` paths, constructors and setters, templates, theme tokens and egui 0.37 notes. `cargo install glowkit-mcp`, then `claude mcp add glowkit -- glowkit-mcp`.
+- `glowkit-mcp`: an MCP server for coding agents with component search, exact `use` paths, constructors and setters, templates, theme tokens and egui 0.37 notes. `cargo install glowkit-mcp --git https://github.com/ahmedzulfi/glowkit`, then `claude mcp add glowkit -- glowkit-mcp`.
 - `glowkit-cli`: the `glowkit` command: `glowkit list`, `glowkit info <id>`, `glowkit add <id>` (copy a component's source into your project), `glowkit init <name>`.
 
 ## Links
 
 - Source: https://github.com/ahmedzulfi/glowkit
-- API docs: https://docs.rs/glowkit
-- crates.io: https://crates.io/crates/glowkit

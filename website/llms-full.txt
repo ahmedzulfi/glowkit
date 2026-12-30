@@ -1,6 +1,6 @@
 # glowkit: full component list
 
-> 683 showcased components of glowkit, an animated UI library for Rust on egui 0.37 (native Windows/macOS/Linux and WebAssembly). Each entry: name, id, `use` path(s), crate and feature, description, web equivalents and its page. Install with `cargo add glowkit`; every component crate is a default feature of `glowkit`. Usage snippets are on each page.
+> 683 showcased components of glowkit, an animated UI library for Rust on egui 0.37 (native Windows/macOS/Linux and WebAssembly). Each entry: name, id, `use` path(s), crate and feature, description, web equivalents and its page. Install with `cargo add glowkit --git https://github.com/ahmedzulfi/glowkit`; every component crate is a default feature of `glowkit`. Usage snippets are on each page.
 
 ## Text Animations (57)
 
