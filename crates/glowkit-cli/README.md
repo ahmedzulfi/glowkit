@@ -16,7 +16,7 @@ glowkit init my-app --template dashboard
 Templates for `init`: `blank` (default), `dashboard`, `ai-chat`, `agent-sessions`, `trading`, `game`.
 
 Copied components depend only on `egui` and `glowkit-core`. If you would rather depend on the
-library and get updates, use the [`glowkit`](https://crates.io/crates/glowkit) crate instead.
+library and get updates, use the [`glowkit`](https://github.com/ahmedzulfi/glowkit) crate instead.
 
 ## License
 

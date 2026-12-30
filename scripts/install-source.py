@@ -42,6 +42,11 @@ RULES = [
      rf'(glowkit(?:-stream)? = |or: )\{{ git = "{REPO}",', rf'\1{{ git = "{REPO}",'),
     (r"cargo install (glowkit-\w+)\b(?! --git)", r"cargo install \1",
      rf"cargo install (glowkit-\w+) {GIT}", rf"cargo install \1 {GIT}"),
+    # the README's crate table: libraries link to docs.rs and the two tools to crates.io, or all to their folders
+    (r"\[`(glowkit(?:-(?!mcp|cli)\w+)?)`\]\(https://docs\.rs/\1\) \|", r"[`\1`](https://docs.rs/\1) |",
+     r"\[`(glowkit(?:-(?!mcp|cli)\w+)?)`\]\(crates/\1\) \|", r"[`\1`](crates/\1) |"),
+    (r"\[`(glowkit-(?:mcp|cli))`\]\(https://crates\.io/crates/\1\) \|", r"[`\1`](https://crates.io/crates/\1) |",
+     r"\[`(glowkit-(?:mcp|cli))`\]\(crates/\1\) \|", r"[`\1`](crates/\1) |"),
 ]
 
 # exact passages: path, crates.io text, GitHub text
@@ -58,6 +63,8 @@ cargo add glowkit {GIT}
 
 The crates.io release is on its way. Until then, install it from GitHub as above.
 """),
+    ("README.md", "CUSTOMIZING.md) and [API docs](https://docs.rs/glowkit)\n* [Ports]", "CUSTOMIZING.md)\n* [Ports]"),
+    ("crates/glowkit-cli/README.md", "[`glowkit`](https://crates.io/crates/glowkit)", f"[`glowkit`]({REPO})"),
     ("agents/mcp/README.md", "# from crates.io", "# from GitHub"),
     ("website/index.html", "$ cargo add glowkit</button>", "Copy install command</button>"),
     ("website/index.html", 'writeText("cargo add glowkit")', f'writeText("cargo add glowkit {GIT}")'),

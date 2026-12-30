@@ -161,24 +161,24 @@ Each category is its own crate behind a feature of the `glowkit` umbrella crate.
 
 | Crate | Feature | What's in it |
 |---|---|---|
-| [`glowkit`](https://docs.rs/glowkit) | | Umbrella crate: re-exports everything below |
-| [`glowkit-core`](https://docs.rs/glowkit-core) | always | Theme tokens, 31 easings, springs, clocks, gradients, glows, noise, per-glyph text |
-| [`glowkit-text`](https://docs.rs/glowkit-text) | `text` | Shiny, gradient, blur, split, decrypt, typewriter, count-up, glitch, chrome... |
-| [`glowkit-backgrounds`](https://docs.rs/glowkit-backgrounds) | `backgrounds` | Aurora, particles, grids, waves, beams, starfields, silk, plasma... |
-| [`glowkit-effects`](https://docs.rs/glowkit-effects) | `effects` | Animated buttons, border beams, spotlight and tilt cards, glass, docks, menus |
-| [`glowkit-components`](https://docs.rs/glowkit-components) | `components` | Inputs, selects, date picker, tabs, dialogs, toasts, tables, loaders |
-| [`glowkit-charts`](https://docs.rs/glowkit-charts) | `charts` | Line, area, bar, pie, radar, gauge, heatmap, treemap, candlestick, sparkline... |
-| [`glowkit-ai`](https://docs.rs/glowkit-ai) | `ai` | Chat, streaming Markdown, prompt input, reasoning, tool calls, voice orb |
-| [`glowkit-agents`](https://docs.rs/glowkit-agents) | `agents` | Agent trees, traces, approvals, diff review, run monitors, copilot panels |
-| [`glowkit-stream`](https://docs.rs/glowkit-stream) | `stream` | Real agent streams: event model, thread reducer, AG-UI / Vercel / ACP / async-openai / rig adapters |
-| [`glowkit-motion`](https://docs.rs/glowkit-motion) | `motion` | Animated values, keyframes, timelines, variants, presence, layout (FLIP), drag, gestures |
-| [`glowkit-3d`](https://docs.rs/glowkit-3d) | `three-d` | Software 3D in egui: camera, orbit controls, meshes and OBJ, lighting, globes, particles |
-| [`glowkit-canvas`](https://docs.rs/glowkit-canvas) | `canvas` | Infinite canvas, node editor, whiteboard, kanban, gantt, mind map, data grid |
-| [`glowkit-interactions`](https://docs.rs/glowkit-interactions) | `interactions` | Micro-interactions, transitions and game UI (menus, HUDs, inventories, skill trees) |
-| [`glowkit-blocks`](https://docs.rs/glowkit-blocks) | `blocks` | Hero sections, feature grids, bento, pricing, terminals, device mockups |
-| [`glowkit-templates`](https://docs.rs/glowkit-templates) | `templates` | Full pages, dashboard shells and app templates (agent sessions, trading, CRM...) |
-| [`glowkit-mcp`](https://crates.io/crates/glowkit-mcp) | | MCP server for coding agents |
-| [`glowkit-cli`](https://crates.io/crates/glowkit-cli) | | `glowkit add` / `glowkit init`: copy components as source you own |
+| [`glowkit`](crates/glowkit) | | Umbrella crate: re-exports everything below |
+| [`glowkit-core`](crates/glowkit-core) | always | Theme tokens, 31 easings, springs, clocks, gradients, glows, noise, per-glyph text |
+| [`glowkit-text`](crates/glowkit-text) | `text` | Shiny, gradient, blur, split, decrypt, typewriter, count-up, glitch, chrome... |
+| [`glowkit-backgrounds`](crates/glowkit-backgrounds) | `backgrounds` | Aurora, particles, grids, waves, beams, starfields, silk, plasma... |
+| [`glowkit-effects`](crates/glowkit-effects) | `effects` | Animated buttons, border beams, spotlight and tilt cards, glass, docks, menus |
+| [`glowkit-components`](crates/glowkit-components) | `components` | Inputs, selects, date picker, tabs, dialogs, toasts, tables, loaders |
+| [`glowkit-charts`](crates/glowkit-charts) | `charts` | Line, area, bar, pie, radar, gauge, heatmap, treemap, candlestick, sparkline... |
+| [`glowkit-ai`](crates/glowkit-ai) | `ai` | Chat, streaming Markdown, prompt input, reasoning, tool calls, voice orb |
+| [`glowkit-agents`](crates/glowkit-agents) | `agents` | Agent trees, traces, approvals, diff review, run monitors, copilot panels |
+| [`glowkit-stream`](crates/glowkit-stream) | `stream` | Real agent streams: event model, thread reducer, AG-UI / Vercel / ACP / async-openai / rig adapters |
+| [`glowkit-motion`](crates/glowkit-motion) | `motion` | Animated values, keyframes, timelines, variants, presence, layout (FLIP), drag, gestures |
+| [`glowkit-3d`](crates/glowkit-3d) | `three-d` | Software 3D in egui: camera, orbit controls, meshes and OBJ, lighting, globes, particles |
+| [`glowkit-canvas`](crates/glowkit-canvas) | `canvas` | Infinite canvas, node editor, whiteboard, kanban, gantt, mind map, data grid |
+| [`glowkit-interactions`](crates/glowkit-interactions) | `interactions` | Micro-interactions, transitions and game UI (menus, HUDs, inventories, skill trees) |
+| [`glowkit-blocks`](crates/glowkit-blocks) | `blocks` | Hero sections, feature grids, bento, pricing, terminals, device mockups |
+| [`glowkit-templates`](crates/glowkit-templates) | `templates` | Full pages, dashboard shells and app templates (agent sessions, trading, CRM...) |
+| [`glowkit-mcp`](crates/glowkit-mcp) | | MCP server for coding agents |
+| [`glowkit-cli`](crates/glowkit-cli) | | `glowkit add` / `glowkit init`: copy components as source you own |
 
 ## For AI coding agents
 
@@ -199,7 +199,7 @@ Each category is its own crate behind a feature of the `glowkit` umbrella crate.
 * [Website](https://glowkit-website-ten.vercel.app/) and [live gallery](https://glowkit-website-ten.vercel.app/gallery/)
 * [CATALOG.md](CATALOG.md): every component, mapped to its equivalents in 20+ web libraries
 * [Benchmarks](https://glowkit-website-ten.vercel.app/benchmarks.html): frame time, vertices and allocations per component
-* [Customization guide](crates/glowkit/docs/CUSTOMIZING.md) and [API docs](https://docs.rs/glowkit)
+* [Customization guide](crates/glowkit/docs/CUSTOMIZING.md)
 * [Ports](ports/): experimental GPUI and Dioxus versions of the design language
 * [CONTRIBUTING.md](CONTRIBUTING.md) · [CHANGELOG.md](CHANGELOG.md)
 
