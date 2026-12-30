@@ -28,6 +28,11 @@ const INSTALL: (&str, &str) = if ON_CRATES_IO {
 } else {
     ("Copy install command", "cargo add glowkit --git https://github.com/ahmedzulfi/glowkit")
 };
+const DEPENDENCIES: &str = if ON_CRATES_IO {
+    "[dependencies]\nglowkit = \"0.1\"\neframe = \"0.37\""
+} else {
+    "[dependencies]\nglowkit = { git = \"https://github.com/ahmedzulfi/glowkit\" }\neframe = \"0.37\""
+};
 const VIRTUAL_W: f32 = 860.0;
 const MAX_W: f32 = 1400.0;
 
@@ -744,8 +749,7 @@ impl Gallery {
                 let copied = self.just_copied(ui, "install");
                 let clicked = ui
                     .scope_builder(UiBuilder::new().max_rect(right), |ui| {
-                        pill(ui, if copied { "Copied to clipboard" } else { INSTALL.0 }, false, 46.0)
-                            .clicked()
+                        pill(ui, if copied { "Copied to clipboard" } else { INSTALL.0 }, false, 46.0).clicked()
                     })
                     .inner;
                 if clicked {
@@ -1356,7 +1360,7 @@ impl Gallery {
             centered_rich(ui, &[("Add glowkit next to eframe, install a theme, and drop components into any egui layout.", false)], 16.0, 560.0);
             ui.add_space(36.0);
             let steps: [(&str, &str, &str); 3] = [
-                ("Add the crates", "Every category is a cargo feature, all on by default.", "[dependencies]\nglowkit = \"0.1\"\neframe = \"0.37\""),
+                ("Add the crates", "Every category is a cargo feature, all on by default.", DEPENDENCIES),
                 (
                     "Install a theme",
                     "One call restyles every glowkit component and egui's own widgets.",
