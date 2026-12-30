@@ -188,7 +188,7 @@ See [CONTRIBUTING.md](https://github.com/ahmedzulfi/glowkit/blob/main/CONTRIBUTI
 Compile only what you use:
 
 ```toml
-glowkit = { version = "0.1", default-features = false, features = ["text", "effects"] }
+glowkit = { git = "https://github.com/ahmedzulfi/glowkit", default-features = false, features = ["text", "effects"] }
 ```
 
 Features: `text`, `backgrounds`, `effects`, `components`, `charts`, `ai`, `blocks`, `motion`,

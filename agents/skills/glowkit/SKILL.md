@@ -32,7 +32,7 @@ Everything is pure Rust on egui 0.37: no webview, no JavaScript.
 
 ```toml
 [dependencies]
-glowkit = "0.1"   # or: { version = "0.1", default-features = false, features = ["components", "charts"] }
+glowkit = { git = "https://github.com/ahmedzulfi/glowkit" }   # or: { git = "https://github.com/ahmedzulfi/glowkit", default-features = false, features = ["components", "charts"] }
 eframe = "0.37"
 ```
 

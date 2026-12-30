@@ -33,6 +33,22 @@ REPO = "https://github.com/ahmedzulfi/glowkit"
 REPO_BLOB = REPO + "/blob/main/"
 REPO_TREE = REPO + "/tree/main/"
 
+# Whether the crates are published. Until then every page installs from GitHub and leaves out
+# crates.io, docs.rs and the CLI. Switched by scripts/install-source.py.
+ON_CRATES_IO = False
+
+
+def cargo_add(crate="glowkit", args=""):
+    """The command that adds one of our crates today."""
+    return f"cargo add {crate}" + ("" if ON_CRATES_IO else f" --git {REPO}") + args
+
+
+# eframe has to match the egui version glowkit is built on
+ADD_GLOWKIT_AND_EFRAME = "cargo add glowkit eframe@0.37" if ON_CRATES_IO else "cargo add eframe@0.37\n" + cargo_add()
+# list items that only make sense once the crates are published
+DOCS_RS_ITEM = '<li><a href="https://docs.rs/glowkit">{}</a></li>' if ON_CRATES_IO else ""
+CRATES_IO_ITEM = '<li><a href="https://crates.io/crates/glowkit">crates.io</a></li>' if ON_CRATES_IO else ""
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WEB = os.path.join(ROOT, "website")
 SITE = "glowkit"
@@ -446,8 +462,8 @@ def footer_html(root):
 <div class="cols4">
 <div><h2>glowkit</h2><ul>
 <li><a href="{root}">Home</a></li><li><a href="{root}gallery/">Live gallery</a></li><li><a href="{root}components/">All components</a></li>
-<li><a href="{root}benchmarks.html">Benchmarks</a></li><li><a href="https://docs.rs/glowkit">API docs (docs.rs)</a></li>
-<li><a href="https://crates.io/crates/glowkit">crates.io</a></li><li><a href="{REPO}">GitHub</a></li></ul></div>
+<li><a href="{root}benchmarks.html">Benchmarks</a></li>{DOCS_RS_ITEM.format("API docs (docs.rs)")}
+{CRATES_IO_ITEM}<li><a href="{REPO}">GitHub</a></li></ul></div>
 <div><h2>Build</h2><ul>
 <li><a href="{root}agents/">AI agent UIs</a></li><li><a href="{root}dashboards/">Dashboards</a></li>
 <li><a href="{root}games/">Game menus and HUDs</a></li><li><a href="{root}motion/">Motion engine</a></li>
@@ -821,7 +837,7 @@ def build_components():
         rel_items = related_for(d)
         related_html = "".join(card(r) for r in rel_items)
         cli = ""
-        if cid in cli_ids:
+        if cid in cli_ids and ON_CRATES_IO:  # what the CLI copies depends on the published glowkit-core
             cli = (f"<p>Prefer to own the code? The glowkit CLI copies this component's source into your project, shadcn-style:</p>"
                    + code_block(f"cargo install glowkit-cli\nglowkit add {cid}", "bash"))
         pills = [f'<span class="pill">Category <b>{esc(cat)}</b></span>', f'<span class="pill">Crate <b>{esc(crate)}</b></span>']
@@ -844,7 +860,7 @@ def build_components():
 {img_html}
 <h2>Usage</h2>
 <p>Add glowkit next to eframe:</p>
-{code_block("cargo add glowkit eframe", "bash")}
+{code_block(ADD_GLOWKIT_AND_EFRAME, "bash")}
 <p>Then draw it inside any egui <code>Ui</code>:</p>
 {code_block(usage)}
 {cli}
@@ -854,7 +870,7 @@ def build_components():
 <p class="muted">{esc(cat_copy)}</p>
 </article>
 <aside>
-<div class="box"><h2>Install</h2>{code_block("cargo add glowkit", "bash")}<ul><li><a href="https://docs.rs/glowkit">API docs on docs.rs</a></li><li><a href="{REPO_TREE}crates/{esc(crate)}">{esc(crate)} source</a></li></ul></div>
+<div class="box"><h2>Install</h2>{code_block(cargo_add(), "bash")}<ul>{DOCS_RS_ITEM.format("API docs on docs.rs")}<li><a href="{REPO_TREE}crates/{esc(crate)}">{esc(crate)} source</a></li></ul></div>
 <div class="box"><h2>{esc(cat)}</h2><ul>{"".join(f'<li><a href="{{root}}components/{r["id"]}/">{esc(r["name"])}</a></li>' for r in rel_items)}<li><a href="{{root}}components/{CAT_SLUG[cat]}/">All {len(CATEGORIES[cat])} {esc(cat)} components</a></li></ul></div>
 </aside>
 </div>
@@ -1104,7 +1120,7 @@ def build_landings():
 <div class="grid">{grid}</div>
 <h2>{esc(L["code_title"])}</h2>
 <p class="muted">{L["code_intro"]}</p>
-{code_block("cargo add glowkit eframe" + (chr(10) + 'cargo add glowkit-stream --features "egui http"' if L["slug"] == "agents" else ""), "bash")}
+{code_block(ADD_GLOWKIT_AND_EFRAME + (chr(10) + cargo_add("glowkit-stream", ' --features "egui http"') if L["slug"] == "agents" else ""), "bash")}
 {code_block(code)}
 {table}
 <h2>{esc(L["links_title"])}</h2>
@@ -1178,8 +1194,9 @@ def site_jsonld():
          "operatingSystem": "Windows, macOS, Linux, Web (WebAssembly)", "softwareVersion": VERSION,
          "image": BASE_URL + OG_DEFAULT, "license": "https://opensource.org/licenses/MIT",
          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-         "downloadUrl": "https://crates.io/crates/glowkit", "softwareHelp": "https://docs.rs/glowkit",
-         "sameAs": [REPO, "https://crates.io/crates/glowkit"]},
+         **({"downloadUrl": "https://crates.io/crates/glowkit", "softwareHelp": "https://docs.rs/glowkit",
+             "sameAs": [REPO, "https://crates.io/crates/glowkit"]} if ON_CRATES_IO else
+            {"downloadUrl": REPO, "softwareHelp": REPO, "sameAs": [REPO]})},
         {"@type": "SoftwareSourceCode", "@id": BASE_URL + "#code", "name": SITE, "codeRepository": REPO,
          "programmingLanguage": {"@type": "ComputerLanguage", "name": "Rust"}, "runtimePlatform": "egui 0.37",
          "license": ["https://opensource.org/licenses/MIT", "https://opensource.org/licenses/Apache-2.0"],
@@ -1223,7 +1240,7 @@ def build_llms():
 
 > {TAGLINE}. glowkit is an open-source Rust UI library of {N_ROUND} animated components built on egui 0.37: AI agent interfaces, dashboards and charts, game menus and HUDs, node editors, 3D, text effects, backgrounds, micro-interactions and full app templates. It runs natively on Windows, macOS and Linux and in the browser through WebAssembly. 100% Rust; no Electron, no webview. Dual-licensed MIT or Apache-2.0.
 
-Install with `cargo add glowkit` (all component crates are default features of the `glowkit` umbrella crate). Components are egui widgets: `ui.add(ShinyText::new("Hi"))`. `use glowkit::prelude::*;` brings in Theme, Easing, Spring and Trigger. Install a theme once with `Theme::dark().install(ctx)` (presets: dark, light, ocean, ember, matrix).
+Install with `{cargo_add()}` (all component crates are default features of the `glowkit` umbrella crate). Components are egui widgets: `ui.add(ShinyText::new("Hi"))`. `use glowkit::prelude::*;` brings in Theme, Easing, Spring and Trigger. Install a theme once with `Theme::dark().install(ctx)` (presets: dark, light, ocean, ember, matrix).
 
 ## Key pages
 
@@ -1248,21 +1265,19 @@ Install with `cargo add glowkit` (all component crates are default features of t
 - `glowkit-core`: theme tokens, easings, springs, clocks, gradients, glows, noise, per-glyph text.
 - `glowkit-text` (feature `text`), `glowkit-backgrounds` (`backgrounds`), `glowkit-effects` (`effects`), `glowkit-components` (`components`), `glowkit-charts` (`charts`), `glowkit-ai` (`ai`), `glowkit-blocks` (`blocks`), `glowkit-motion` (`motion`), `glowkit-3d` (`three-d`, a software 3D renderer), `glowkit-canvas` (`canvas`), `glowkit-templates` (`templates`), `glowkit-interactions` (`interactions`), `glowkit-agents` (`agents`).
 - `glowkit-stream` (`stream`): drives the AI components from real agent streams: AG-UI, Vercel AI SDK, ACP, rig and async-openai adapters; `Session` and `AgentThread`.
-- `glowkit-mcp`: an MCP server for coding agents with component search, exact `use` paths, constructors and setters, templates, theme tokens and egui 0.37 notes. `cargo install glowkit-mcp`, then `claude mcp add glowkit -- glowkit-mcp`.
+- `glowkit-mcp`: an MCP server for coding agents with component search, exact `use` paths, constructors and setters, templates, theme tokens and egui 0.37 notes. `cargo install glowkit-mcp{"" if ON_CRATES_IO else " --git " + REPO}`, then `claude mcp add glowkit -- glowkit-mcp`.
 - `glowkit-cli`: the `glowkit` command: `glowkit list`, `glowkit info <id>`, `glowkit add <id>` (copy a component's source into your project), `glowkit init <name>`.
 
 ## Links
 
 - Source: {REPO}
-- API docs: https://docs.rs/glowkit
-- crates.io: https://crates.io/crates/glowkit
-"""
+""" + ("- API docs: https://docs.rs/glowkit\n- crates.io: https://crates.io/crates/glowkit\n" if ON_CRATES_IO else "")
     open(os.path.join(WEB, "llms.txt"), "w", encoding="utf-8").write(txt)
 
     full = [f"# glowkit: full component list", "",
             f"> {N} showcased components of glowkit, an animated UI library for Rust on egui 0.37 (native Windows/macOS/Linux and WebAssembly). "
             f"Each entry: name, id, `use` path(s), crate and feature, description, web equivalents and its page. "
-            f"Install with `cargo add glowkit`; every component crate is a default feature of `glowkit`. Usage snippets are on each page.", ""]
+            f"Install with `{cargo_add()}`; every component crate is a default feature of `glowkit`. Usage snippets are on each page.", ""]
     for c, ds in CATEGORIES.items():
         full += [f"## {c} ({len(ds)})", ""]
         for d in ds:

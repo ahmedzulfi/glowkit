@@ -95,6 +95,12 @@ CRATES=(
   glowkit-cli
 )
 
+# The READMEs and docs are published with the crates, so they have to name crates.io by now.
+if [[ $DRY_RUN == 0 ]] && ! python3 scripts/install-source.py --check crates.io; then
+  echo "run python3 scripts/install-source.py crates.io, rebuild the website, and commit" >&2
+  exit 1
+fi
+
 if [[ -n "$(git status --porcelain 2>/dev/null)" ]]; then
   echo "warning: the working tree has uncommitted changes" >&2
   [[ $DRY_RUN == 1 ]] || { echo "commit or stash them before publishing" >&2; exit 1; }

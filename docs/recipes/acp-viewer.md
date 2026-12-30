@@ -11,8 +11,8 @@ usage drives a meter. No async runtime needed: two threads and the bridge.
 
 ```toml
 [dependencies]
-glowkit = { version = "0.1", features = ["ai"] }
-glowkit-stream = { version = "0.1", features = ["egui", "acp-wire"] }   # or "acp" for the typed SDK
+glowkit = { git = "https://github.com/ahmedzulfi/glowkit", features = ["ai"] }
+glowkit-stream = { git = "https://github.com/ahmedzulfi/glowkit", features = ["egui", "acp-wire"] }   # or "acp" for the typed SDK
 eframe = "0.37"
 serde_json = "1"
 ```

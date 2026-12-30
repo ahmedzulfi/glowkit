@@ -19,7 +19,7 @@ dialogs, chat and agent views, game menus and whole app templates, running nativ
 macOS and Linux, and in the browser.
 
 ```bash
-cargo add eframe
+cargo add eframe@0.37
 cargo add glowkit --git https://github.com/ahmedzulfi/glowkit
 ```
 
@@ -80,7 +80,7 @@ Requires Rust 1.95 or newer (egui 0.37's minimum).
 
 ```toml
 [dependencies]
-glowkit = { git = "https://github.com/ahmedzulfi/glowkit" } # "0.1" once it is on crates.io
+glowkit = { git = "https://github.com/ahmedzulfi/glowkit" }
 eframe = "0.37"
 ```
 
@@ -114,7 +114,7 @@ impl eframe::App for App {
 ```
 
 All categories are on by default. To compile less, pick features:
-`glowkit = { version = "0.1", default-features = false, features = ["components", "charts"] }`.
+`glowkit = { git = "https://github.com/ahmedzulfi/glowkit", default-features = false, features = ["components", "charts"] }`.
 
 ```bash
 cargo run -p glowkit-example-hello       # animated hero screen with a toast
@@ -182,12 +182,12 @@ Each category is its own crate behind a feature of the `glowkit` umbrella crate.
 
 ## For AI coding agents
 
-* **MCP server.** `cargo install glowkit-mcp`, then `claude mcp add glowkit -- glowkit-mcp`
+* **MCP server.** `cargo install glowkit-mcp --git https://github.com/ahmedzulfi/glowkit`, then `claude mcp add glowkit -- glowkit-mcp`
   (Claude Code), or `{"mcpServers": {"glowkit": {"command": "glowkit-mcp"}}}` in
   `.cursor/mcp.json`. Ranked component search, exact `use` paths, builder setters, app templates,
   theme tokens and egui 0.37 notes, all compiled in: no network, no keys. Other clients:
   [agents/mcp](agents/mcp/).
-* **CLI.** `cargo install glowkit-cli`, then `glowkit add shimmer-button` copies a component's
+* **CLI.** `cargo install glowkit-cli --git https://github.com/ahmedzulfi/glowkit`, then `glowkit add shimmer-button` copies a component's
   source into your project, and `glowkit init my-app --template dashboard` scaffolds an app.
 * **Skill and instructions.** [agents/skills/glowkit](agents/skills/glowkit/SKILL.md) is an agent
   skill for building glowkit UIs (copy it to `.claude/skills/glowkit/`), and

@@ -9,8 +9,8 @@ reasoning parts, multi-step tool calls with streamed input, tool approvals
 
 ```toml
 [dependencies]
-glowkit = { version = "0.1", features = ["ai"] }
-glowkit-stream = { version = "0.1", features = ["egui", "http"] }   # http enables vercel
+glowkit = { git = "https://github.com/ahmedzulfi/glowkit", features = ["ai"] }
+glowkit-stream = { git = "https://github.com/ahmedzulfi/glowkit", features = ["egui", "http"] }   # http enables vercel
 eframe = "0.37"
 reqwest = "0.13"
 serde_json = "1"

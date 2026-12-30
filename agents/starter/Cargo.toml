@@ -6,8 +6,8 @@ publish = false
 
 [dependencies]
 # All glowkit features are on by default. To compile less, list only what you use, e.g.
-# glowkit = { version = "0.1", default-features = false, features = ["components", "charts", "text", "templates"] }
-glowkit = "0.1"
+# glowkit = { git = "https://github.com/ahmedzulfi/glowkit", default-features = false, features = ["components", "charts", "text", "templates"] }
+glowkit = { git = "https://github.com/ahmedzulfi/glowkit" }
 eframe = "0.37"
 
 [profile.dev.package."*"]

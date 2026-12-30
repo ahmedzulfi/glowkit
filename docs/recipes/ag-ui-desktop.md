@@ -11,8 +11,8 @@ events are kept on the session for your own panels.
 
 ```toml
 [dependencies]
-glowkit = { version = "0.1", features = ["ai"] }
-glowkit-stream = { version = "0.1", features = ["egui", "http"] }   # http enables ag-ui
+glowkit = { git = "https://github.com/ahmedzulfi/glowkit", features = ["ai"] }
+glowkit-stream = { git = "https://github.com/ahmedzulfi/glowkit", features = ["egui", "http"] }   # http enables ag-ui
 eframe = "0.37"
 reqwest = "0.13"
 serde_json = "1"

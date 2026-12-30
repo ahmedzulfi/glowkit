@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Build agents/starter against this checkout of glowkit (instead of crates.io).
+# Build agents/starter against this checkout of glowkit (instead of the released one).
 #
-# The shipped template depends on `glowkit = "0.1"` from crates.io. This script copies it to a
+# The shipped template depends on a released glowkit. This script copies it to a
 # temporary directory, swaps that line for a path dependency on the local workspace, and runs
 # `cargo build` (plus clippy with -D warnings when available), so the template is known to compile
 # with the current sources.
@@ -14,8 +14,8 @@ TMP="$(mktemp -d "${TMPDIR:-/tmp}/glowkit-starter.XXXXXX")"
 trap 'rm -rf "$TMP"' EXIT
 
 cp -r "$ROOT/agents/starter/." "$TMP/"
-# Swap the crates.io dependency for the local workspace.
-sed -i.bak "s|^glowkit = \"0.1\"$|glowkit = { path = \"$ROOT/crates/glowkit\" }|" "$TMP/Cargo.toml"
+# Swap the released dependency for the local workspace.
+sed -i.bak "s|^glowkit = .*$|glowkit = { path = \"$ROOT/crates/glowkit\" }|" "$TMP/Cargo.toml"
 rm -f "$TMP/Cargo.toml.bak"
 grep -q "path = \"$ROOT/crates/glowkit\"" "$TMP/Cargo.toml" || { echo "error: could not swap the glowkit dependency" >&2; exit 1; }
 # Reuse the workspace's resolved versions and build cache.

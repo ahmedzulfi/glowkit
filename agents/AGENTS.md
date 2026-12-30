@@ -17,7 +17,7 @@ If the `glowkit` MCP server is connected, use it instead of guessing APIs:
 | `get_template(id)` | a full page or app template embedded in a runnable `main.rs` |
 | `list_categories` / `get_theme` | browse categories; theme tokens, presets and customization |
 
-Install: `cargo install glowkit-mcp`, then `claude mcp add glowkit -- glowkit-mcp` (other clients:
+Install: `cargo install glowkit-mcp --git https://github.com/ahmedzulfi/glowkit`, then `claude mcp add glowkit -- glowkit-mcp` (other clients:
 see `agents/mcp/`). **Only use setters that `get_component` lists.** If the server is not
 available, read the crate docs (`cargo doc -p glowkit --open`) or the source.
 
@@ -25,7 +25,7 @@ available, read the crate docs (`cargo doc -p glowkit --open`) or the source.
 
 ```toml
 [dependencies]
-glowkit = "0.1"
+glowkit = { git = "https://github.com/ahmedzulfi/glowkit" }
 eframe = "0.37"
 ```
 

@@ -8,8 +8,8 @@ in, then the result), and the final answer, all as it happens. Token usage feeds
 
 ```toml
 [dependencies]
-glowkit = { version = "0.1", features = ["ai"] }
-glowkit-stream = { version = "0.1", features = ["egui", "rig"] }
+glowkit = { git = "https://github.com/ahmedzulfi/glowkit", features = ["ai"] }
+glowkit-stream = { git = "https://github.com/ahmedzulfi/glowkit", features = ["egui", "rig"] }
 eframe = "0.37"
 rig-core = { version = "0.46", features = ["reqwest", "rustls"] }
 rig-agent = "0.46"

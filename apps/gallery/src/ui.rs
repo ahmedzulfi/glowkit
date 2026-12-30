@@ -20,6 +20,14 @@ use std::collections::{HashMap, HashSet};
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 
 /// Width demos are laid out at inside grid tiles before being scaled to fit.
+/// Whether the crates are published. Switched by `scripts/install-source.py`.
+const ON_CRATES_IO: bool = false;
+/// What the install buttons say and what they copy.
+const INSTALL: (&str, &str) = if ON_CRATES_IO {
+    ("cargo add glowkit", "cargo add glowkit")
+} else {
+    ("Copy install command", "cargo add glowkit --git https://github.com/ahmedzulfi/glowkit")
+};
 const VIRTUAL_W: f32 = 860.0;
 const MAX_W: f32 = 1400.0;
 
@@ -736,12 +744,12 @@ impl Gallery {
                 let copied = self.just_copied(ui, "install");
                 let clicked = ui
                     .scope_builder(UiBuilder::new().max_rect(right), |ui| {
-                        pill(ui, if copied { "Copied to clipboard" } else { "$ cargo add glowkit" }, false, 46.0)
+                        pill(ui, if copied { "Copied to clipboard" } else { INSTALL.0 }, false, 46.0)
                             .clicked()
                     })
                     .inner;
                 if clicked {
-                    self.copy(ui, "install", "cargo add glowkit");
+                    self.copy(ui, "install", INSTALL.1);
                 }
                 ui.add_space(22.0);
                 let cats = Category::ALL.iter().filter(|c| self.demos.iter().any(|d| d.category == **c)).count();
@@ -1244,7 +1252,7 @@ impl Gallery {
             .inner;
         let c2 = ui
             .scope_builder(UiBuilder::new().max_rect(b2), |ui| {
-                wide_pill(ui, if install_copied { "Copied to clipboard" } else { "cargo add glowkit" }, true)
+                wide_pill(ui, if install_copied { "Copied to clipboard" } else { INSTALL.0 }, true)
             })
             .inner;
         if c1 {
@@ -1252,7 +1260,7 @@ impl Gallery {
             self.copy(ui, "code", &code);
         }
         if c2 {
-            self.copy(ui, "install", "cargo add glowkit");
+            self.copy(ui, "install", INSTALL.1);
         }
     }
 

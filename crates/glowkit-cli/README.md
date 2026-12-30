@@ -5,7 +5,7 @@ project as source you own (the shadcn/ui way), or scaffold a new eframe app. Com
 embedded in the binary, so it works offline.
 
 ```bash
-cargo install glowkit-cli
+cargo install glowkit-cli --git https://github.com/ahmedzulfi/glowkit
 
 glowkit list chart                     # search components
 glowkit info shimmer-button            # crate, feature, use path and a usage snippet

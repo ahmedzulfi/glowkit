@@ -6,7 +6,7 @@ its API. It runs over stdio and has the whole component catalog compiled in: no 
 keys, no checkout needed.
 
 ```bash
-cargo install glowkit-mcp
+cargo install glowkit-mcp --git https://github.com/ahmedzulfi/glowkit
 claude mcp add glowkit -- glowkit-mcp        # Claude Code
 codex mcp add glowkit -- glowkit-mcp         # Codex CLI
 ```

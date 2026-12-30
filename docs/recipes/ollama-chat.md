@@ -8,8 +8,8 @@ streams. It works with any OpenAI-compatible server: Ollama, vLLM, LM Studio, Op
 
 ```toml
 [dependencies]
-glowkit = { version = "0.1", features = ["ai"] }
-glowkit-stream = { version = "0.1", features = ["egui", "async-openai"] }
+glowkit = { git = "https://github.com/ahmedzulfi/glowkit", features = ["ai"] }
+glowkit-stream = { git = "https://github.com/ahmedzulfi/glowkit", features = ["egui", "async-openai"] }
 eframe = "0.37"
 async-openai = { version = "0.43", features = ["chat-completion", "byot"] }
 futures-util = "0.3"

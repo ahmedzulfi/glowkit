@@ -4,7 +4,7 @@
 no API keys, no checkout needed.
 
 ```bash
-cargo install glowkit-mcp                    # from crates.io
+cargo install glowkit-mcp --git https://github.com/ahmedzulfi/glowkit                    # from GitHub
 cargo install --path crates/glowkit-mcp      # or from a glowkit checkout
 ```
 
