@@ -1,8 +1,8 @@
-name: Deploy website
+# The live website is on Vercel, which serves website/ as committed on every push to main.
+# This copy for GitHub Pages is started by hand, and needs Pages switched on in the settings.
+name: Deploy website to GitHub Pages
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
