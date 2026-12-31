@@ -17,6 +17,14 @@ cargo build $FLAG -p glowkit-gallery --target wasm32-unknown-unknown "${FEAT_ARG
 wasm-bindgen --target web --no-typescript --out-dir "website/gallery/$PKG" \
   "$TARGET_DIR/wasm32-unknown-unknown/$DIR/glowkit-gallery.wasm"
 if command -v wasm-opt >/dev/null && [ "$PROFILE" != "dev" ]; then
-  wasm-opt -Oz -o "website/gallery/$PKG/glowkit-gallery_bg.wasm" "website/gallery/$PKG/glowkit-gallery_bg.wasm"
+  WASM="website/gallery/$PKG/glowkit-gallery_bg.wasm"
+  cp "$WASM" "$WASM.plain"
+  wasm-opt -Oz -o "$WASM" "$WASM"
+  if command -v node >/dev/null && ! node scripts/check-web.mjs "website/gallery/$PKG"; then
+    echo "This wasm-opt ($(wasm-opt --version)) breaks the gallery, so keeping the file without it."
+    cp "$WASM.plain" "$WASM"
+  fi
+  rm -f "$WASM.plain"
 fi
+if command -v node >/dev/null; then node scripts/check-web.mjs "website/gallery/$PKG"; fi
 echo "Built website/gallery/$PKG ($(du -h "website/gallery/$PKG/glowkit-gallery_bg.wasm" | cut -f1))"
